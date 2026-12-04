@@ -1,0 +1,172 @@
+{
+  "restaurant_info": {
+    "original_reference": "Chuỗi ẩm thực nướng & lẩu cao cấp (Nguyên mẫu từ mô hình kết hợp Haidilao & Pizza 4P's / Gogi House)",
+    "anonymized_name": "Nhà Hàng Hằng Huyền Bistro & Grill",
+    "brand_code": "HH-BISTRO-01",
+    "branch": "Chi nhánh 01 - Quận 1, TP. Hồ Chí Minh",
+    "address": "128 Nguyễn Du, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+    "phone": "028 3822 9999",
+    "overall_stats": {
+      "total_reviews": 128,
+      "average_rating": 4.25,
+      "rating_breakdown": {
+        "5_star": 68,
+        "4_star": 36,
+        "3_star": 11,
+        "2_star": 8,
+        "1_star": 5
+      },
+      "topic_sentiment": {
+        "food": { "positive": 88, "neutral": 22, "negative": 18, "positive_rate": "68.8%" },
+        "service": { "positive": 82, "neutral": 19, "negative": 27, "positive_rate": "64.1%" },
+        "wait_time": { "positive": 41, "neutral": 35, "negative": 52, "positive_rate": "32.0%" }
+      }
+    }
+  },
+  "reviews": [
+    {
+      "id": "REV-001",
+      "author": "Trần Minh Anh (Local Guide)",
+      "date": "2026-11-05",
+      "rating": 5,
+      "review_text": "Thịt bò nướng sốt tiêu đen rất mềm và thơm. Nước lẩu nấm thanh ngọt tự nhiên không bị gắt bột ngọt. Nhân viên tên Nam hỗ trợ nướng tại bàn rất chu đáo, đổi vỉ nướng liên tục. Điểm trừ nhẹ là cuối tuần phải đợi bàn khoảng 15 phút dù có đặt trước.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["thịt bò mềm", "lẩu nấm thanh"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["chu đáo", "đổi vỉ liên tục"] },
+        "wait_time": { "mentioned": true, "sentiment": "neg", "keywords": ["đợi bàn 15 phút"] }
+      }
+    },
+    {
+      "id": "REV-002",
+      "author": "Nguyễn Hoàng Long",
+      "date": "2026-11-04",
+      "rating": 2,
+      "review_text": "Món ăn nêm nếm vừa miệng nhưng dịch vụ hôm nay quá tệ. Khách đông gọi nhân viên 3 lần xin thêm rau và chén nước chấm mà 20 phút không thấy mang ra. Lúc thanh toán máy POS bị lỗi chờ thêm 10 phút.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["vừa miệng"] },
+        "service": { "mentioned": true, "sentiment": "neg", "keywords": ["gọi 3 lần không mang", "dịch vụ tệ"] },
+        "wait_time": { "mentioned": true, "sentiment": "neg", "keywords": ["chờ 20 phút", "chờ thêm 10 phút"] }
+      }
+    },
+    {
+      "id": "REV-003",
+      "author": "Jessica Pham (Traveler)",
+      "date": "2026-11-02",
+      "rating": 5,
+      "review_text": "Great dining atmosphere in Saigon downtown! The salmon carpaccio and grilled wagyu beef melted in my mouth. Staff speak decent English and greeted us with warm smiles. Highly recommended for couples.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["wagyu melted in mouth", "salmon fresh"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["warm smiles", "English speaking"] },
+        "wait_time": { "mentioned": false, "sentiment": "neu", "keywords": [] }
+      }
+    },
+    {
+      "id": "REV-004",
+      "author": "Đặng Thị Mai Linh",
+      "date": "2026-10-30",
+      "rating": 4,
+      "review_text": "Không gian quán decor ấm cúng, thích hợp đi gia đình. Các món khai vị lên rất nhanh chỉ 5 phút là có. Món nướng ngon, nước chấm chanh ớt đặc trưng. Giá hơi cao so với mặt bằng chung nhưng chất lượng tương xứng.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["ngon", "nước chấm đặc trưng"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["nhiệt tình"] },
+        "wait_time": { "mentioned": true, "sentiment": "pos", "keywords": ["lên rất nhanh 5 phút"] }
+      }
+    },
+    {
+      "id": "REV-005",
+      "author": "Phạm Quốc Hưng",
+      "date": "2026-10-27",
+      "rating": 1,
+      "review_text": "Thất vọng toàn tập. Đặt bàn tiệc sinh nhật lúc 19h, đến nơi nhân viên bảo khách cũ chưa đứng dậy nên bắt đứng đợi ở sảnh 40 phút. Đến khi vào bàn thì đồ ăn lên chậm rì rì, thịt dẻ sườn còn hơi dai và ướp quá mặn.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "neg", "keywords": ["thịt dai", "ướp quá mặn"] },
+        "service": { "mentioned": true, "sentiment": "neg", "keywords": ["thất vọng", "không xử lý bàn"] },
+        "wait_time": { "mentioned": true, "sentiment": "neg", "keywords": ["đợi sảnh 40 phút", "đồ ăn lên chậm"] }
+      }
+    },
+    {
+      "id": "REV-006",
+      "author": "Bùi Văn Thành",
+      "date": "2026-10-25",
+      "rating": 4,
+      "review_text": "Đồ ăn chất lượng, hải sản tôm hàu tươi roi rói. Nước lẩu Tomyum chua cay chuẩn vị. Bạn nữ phục vụ bàn số 12 rất dễ thương, liên tục hỏi thăm xem khẩu vị có vừa không.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["hải sản tươi", "chuẩn vị"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["dễ thương", "hỏi thăm khách"] },
+        "wait_time": { "mentioned": false, "sentiment": "neu", "keywords": [] }
+      }
+    },
+    {
+      "id": "REV-007",
+      "author": "Lê Thu Hà",
+      "date": "2026-10-22",
+      "rating": 3,
+      "review_text": "Đồ ăn tạm ổn, không có gì quá nổi bật so với giá tiền. Đi vào trưa thứ Tư vắng khách nên lên món cực nhanh. Tuy nhiên các bạn nhân viên tụ tập một góc nói chuyện riêng hơi ồn ào.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "neu", "keywords": ["tạm ổn"] },
+        "service": { "mentioned": true, "sentiment": "neg", "keywords": ["nói chuyện riêng ồn ào"] },
+        "wait_time": { "mentioned": true, "sentiment": "pos", "keywords": ["lên món cực nhanh"] }
+      }
+    },
+    {
+      "id": "REV-008",
+      "author": "Vũ Đình Trọng",
+      "date": "2026-10-18",
+      "rating": 5,
+      "review_text": "Được bạn tặng voucher giảm 20% trên Facebook nên ghé ăn thử. Bất ngờ vì dịch vụ chuyên nghiệp như khách sạn 5 sao. Bò nướng tảng mềm ngọt, kem tráng miệng tặng kèm rất ngon.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["bò nướng mềm ngọt", "kem ngon"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["chuyên nghiệp như 5 sao"] },
+        "wait_time": { "mentioned": true, "sentiment": "pos", "keywords": ["phục vụ đúng giờ"] }
+      }
+    },
+    {
+      "id": "REV-009",
+      "author": "Ngô Kim Ngân",
+      "date": "2026-10-15",
+      "rating": 3,
+      "review_text": "Món ăn ngon nhưng vấn đề chờ đợi cần cải thiện nghiêm túc. Đặt bàn lúc 12h trưa mà 12h35 mới có bàn. Quán nên có quy trình kiểm soát thời gian ăn của khách hoặc báo trước cho khách đến sau.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["món ăn ngon"] },
+        "service": { "mentioned": true, "sentiment": "neu", "keywords": ["báo trước khách"] },
+        "wait_time": { "mentioned": true, "sentiment": "neg", "keywords": ["chờ 35 phút", "cần cải thiện"] }
+      }
+    },
+    {
+      "id": "REV-010",
+      "author": "Hoàng Khắc Tuấn",
+      "date": "2026-10-10",
+      "rating": 5,
+      "review_text": "Quán tủ của công ty mình mỗi khi liên hoan. Đặt trước phòng VIP thì phục vụ siêu nhanh, món ra liên tục nóng hổi. Rất ưng set lẩu riêu cua bắp bò.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["lẩu riêu cua ngon", "nóng hổi"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["phục vụ siêu nhanh"] },
+        "wait_time": { "mentioned": true, "sentiment": "pos", "keywords": ["ra liên tục nóng hổi"] }
+      }
+    },
+    {
+      "id": "REV-011",
+      "author": "Lý Gia Hân",
+      "date": "2026-10-05",
+      "rating": 2,
+      "review_text": "Món nướng bị khét mặt ngoài mà bên trong chưa chín kỹ. Báo quản lý thì bạn có xin lỗi và đổi dĩa khác, thái độ cầu thị nhưng trải nghiệm ẩm thực hôm nay không hài lòng.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "neg", "keywords": ["bị khét", "chưa chín kỹ"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["quản lý xin lỗi cầu thị"] },
+        "wait_time": { "mentioned": true, "sentiment": "neu", "keywords": ["chờ đổi dĩa mới"] }
+      }
+    },
+    {
+      "id": "REV-012",
+      "author": "Đỗ Minh Quang",
+      "date": "2026-09-28",
+      "rating": 5,
+      "review_text": "Một trong những nhà hàng có quy trình phục vụ chuẩn mực nhất. Từ bạn bảo vệ dắt xe đến bạn phục vụ đều tươi cười cúi chào. Món lẩu hải sản cực nhiều tôm mực tươi.",
+      "topics": {
+        "food": { "mentioned": true, "sentiment": "pos", "keywords": ["tôm mực tươi", "chất lượng"] },
+        "service": { "mentioned": true, "sentiment": "pos", "keywords": ["chuẩn mực", "tươi cười cúi chào"] },
+        "wait_time": { "mentioned": false, "sentiment": "neu", "keywords": [] }
+      }
+    }
+  ]
+}

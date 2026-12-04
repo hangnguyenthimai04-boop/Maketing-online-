@@ -1,0 +1,237 @@
+/* Mosaic Tailwind Dashboard Custom Styles for Hằng Huyền Bistro F&B Marketing */
+
+:root {
+  --color-violet-500: #8470ff;
+  --color-violet-600: #755ff8;
+  --color-sky-500: #67bfff;
+  --color-green-500: #3ec972;
+  --color-red-500: #ff5656;
+  --color-yellow-500: #f0bb33;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Mosaic shadow-xs helper */
+.shadow-xs {
+  box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.05), 0 1px 2px 0 rgb(0 0 0 / 0.02);
+}
+
+/* Sidebar desktop collapse/expand (Mosaic pattern) */
+@media (min-width: 1024px) {
+  body:not(.sidebar-expanded) #sidebar {
+    width: 5rem;
+  }
+  body.sidebar-expanded #sidebar {
+    width: 16rem;
+  }
+  body:not(.sidebar-expanded) #sidebar .sidebar-label {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    display: none;
+  }
+  body:not(.sidebar-expanded) #sidebar .sidebar-group-title-full {
+    display: none;
+  }
+  body:not(.sidebar-expanded) #sidebar .sidebar-group-title-dots {
+    display: block;
+  }
+  body.sidebar-expanded #sidebar .sidebar-group-title-full {
+    display: block;
+  }
+  body.sidebar-expanded #sidebar .sidebar-group-title-dots {
+    display: none;
+  }
+  body:not(.sidebar-expanded) #sidebar .sidebar-collapse-icon {
+    transform: rotate(180deg);
+  }
+}
+
+/* Active Sidebar & Nav States */
+.sidebar-nav-item.active-tab {
+  background: linear-gradient(135deg, rgba(132, 112, 255, 0.14), rgba(132, 112, 255, 0.04));
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+.dark .sidebar-nav-item.active-tab {
+  background: linear-gradient(135deg, rgba(132, 112, 255, 0.25), rgba(132, 112, 255, 0.05));
+  color: #f3f4f6;
+}
+
+.sidebar-nav-item.active-tab .sidebar-icon {
+  color: #755ff8;
+}
+
+.dark .sidebar-nav-item.active-tab .sidebar-icon {
+  color: #9c8cff;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth page mount transition */
+.page-enter {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* KPI flash highlight when auto-updated */
+@keyframes kpiPulseHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(132, 112, 255, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(132, 112, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(132, 112, 255, 0);
+  }
+}
+
+.kpi-updated-pulse {
+  animation: kpiPulseHighlight 1.1s ease-out;
+}
+
+/* Highlight animation for newly created bookings */
+@keyframes rowHighlight {
+  0% {
+    background-color: #d2ffe2;
+  }
+  100% {
+    background-color: rgba(62, 201, 114, 0.12);
+  }
+}
+
+.booking-row-highlight {
+  animation: rowHighlight 1.4s ease-out forwards;
+  background-color: rgba(62, 201, 114, 0.12);
+}
+
+/* Shopee-style Voucher Ticket Design */
+.shopee-ticket {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: all 0.22s ease;
+}
+
+.shopee-ticket:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.12);
+}
+
+.ticket-notch-top,
+.ticket-notch-bottom {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #f3f4f6;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.dark .ticket-notch-top,
+.dark .ticket-notch-bottom {
+  background-color: #111827;
+}
+
+.ticket-notch-top {
+  top: -8px;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-notch-bottom {
+  bottom: -8px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Pulse animation for Flash Sale Badges */
+@keyframes flashPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+.animate-flash-pulse {
+  animation: flashPulse 1.8s infinite ease-in-out;
+}
+
+/* Toast Notification */
+#voucher-toast {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#voucher-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #374151;
+}
+
+/* Print optimizations */
+@media print {
+  #sidebar,
+  header,
+  #funnel-stepper-bar,
+  #page-flow-footer,
+  #gdpr-cookie-banner,
+  #gdpr-privacy-modal,
+  #voucher-toast,
+  .no-print,
+  footer button {
+    display: none !important;
+  }
+  body {
+    background-color: white !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .shadow-xs,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-xl {
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="60" cy="60" r="42" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2.5"/>
+  <!-- Flame / Steam -->
+  <path d="M60 22C64 30 56 35 60 42" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M47 26C50 32 45 36 48 41" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M73 26C76 32 71 36 74 41" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Bowl / Grill -->
+  <path d="M30 56H90C90 73 77 86 60 86C43 86 30 73 30 56Z" fill="#FFFFFF"/>
+  <path d="M42 86H78L82 94H38L42 86Z" fill="#A7F3D0"/>
+  <!-- Chopsticks -->
+  <path d="M64 52L94 34" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M68 56L97 42" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

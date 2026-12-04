@@ -1,0 +1,66 @@
+<!-- TRANG 5: KẾ HOẠCH NỘI DUNG 4 TUẦN (MÔ HÌNH AIDA - Mosaic Tailwind Style) -->
+<section class="space-y-6">
+  <div class="bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-700 dark:text-yellow-400 bg-yellow-500/15 px-2.5 py-1 rounded-full mb-2">
+        <i class="fa-regular fa-calendar-check"></i> Kế Hoạch Chiến Dịch 4 Tuần
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100">
+        Chiến Dịch: "Ấm Nồng Mùa Lễ Hội &amp; Thực Đơn Mùa Đông"
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Mục tiêu: Đẩy mạnh món mới, giải quyết điểm nghẽn chờ đợi qua đặt bàn trước. Nhấp vào từng hạng mục để đi thẳng tới màn hình thực thi tương ứng.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+      <span class="bg-gray-100 dark:bg-gray-700 px-3 py-1.5 rounded-lg font-semibold text-gray-700 dark:text-gray-200">Mô hình: AIDA</span>
+      <span class="bg-green-500/15 text-green-700 dark:text-green-400 px-3 py-1.5 rounded-lg font-bold">Ngân sách Ads: 12 Triệu</span>
+    </div>
+  </div>
+
+  <!-- AIDA Funnel Flow Summary -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+    <div class="p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/60 shadow-xs border-l-4 border-l-green-500">
+      <div class="font-bold text-green-600 dark:text-green-400">1. AWARENESS (Tuần 1)</div>
+      <div class="text-gray-600 dark:text-gray-300 mt-1">Phủ nhận diện món Lẩu Thảo Mộc &amp; làm mới ảnh Google Maps</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/60 shadow-xs border-l-4 border-l-sky-500">
+      <div class="font-bold text-sky-600 dark:text-sky-400">2. INTEREST (Tuần 2)</div>
+      <div class="text-gray-600 dark:text-gray-300 mt-1">Minigame Voucher 300K, KOC Review &amp; xử lý 100% review 1-2★</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/60 shadow-xs border-l-4 border-l-yellow-500">
+      <div class="font-bold text-yellow-600 dark:text-yellow-400">3. DESIRE (Tuần 3)</div>
+      <div class="text-gray-600 dark:text-gray-300 mt-1">Social Proof Check-in &amp; Đặt tiệc Early Bird giảm 25%</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/60 shadow-xs border-l-4 border-l-violet-500">
+      <div class="font-bold text-violet-600 dark:text-violet-400">4. ACTION (Tuần 4)</div>
+      <div class="text-gray-600 dark:text-gray-300 mt-1">Flash Sale đổ về Landing Page Đặt Bàn &amp; đo lường ROI</div>
+    </div>
+  </div>
+
+  <!-- 4 Weeks Grid Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" id="calendar-weeks-container"></div>
+
+  <!-- CTA Bridge to Landing Page -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700/60 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+        Giai Đoạn Action (Tuần 4) &rarr; Điểm Chốt Đơn
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-gray-800 dark:text-gray-100 mt-0.5">
+        Tất cả bài đăng từ Tuần 1 đến Tuần 4 đều đổ traffic về Trang Khuyến Mãi (Landing Page)
+      </h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+        Trải nghiệm giao diện khách hàng nhận mã giảm giá phong cách Shopee, bắt mã UTM tự động và điền form đặt bàn trước.
+      </p>
+    </div>
+    <a href="index.html?page=promo-landing&utm_source=fb_marketing_ads&utm_campaign=w4_flash_xmas&voucher=GIANGSINH25"
+       onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'fb_marketing_ads', utm_campaign: 'w4_flash_xmas', voucher: 'GIANGSINH25' })"
+       class="px-4 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs transition shrink-0 flex items-center gap-2 shadow-xs">
+      <i class="fa-solid fa-gift"></i>
+      <span>Sang Bước 6: Trang Khuyến Mãi</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</section>

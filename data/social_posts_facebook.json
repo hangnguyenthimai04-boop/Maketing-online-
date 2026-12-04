@@ -1,0 +1,148 @@
+{
+  "summary_comparison": {
+    "restaurant_ops": {
+      "name": "Bộ phận Vận hành / Nhà hàng tại chỗ (Organic In-store)",
+      "posting_frequency": "10 bài / tuần (Tổng 40 bài / tháng)",
+      "characteristics": "Ảnh chụp bằng điện thoại ngẫu hứng, chúc ngày mới, tuyển dụng, cập nhật món hết/còn, nội dung rời rạc, không có ngân sách quảng cáo, không gắn link tracking UTM.",
+      "total_posts": 40,
+      "avg_organic_reach": 320,
+      "total_reach": 12800,
+      "avg_engagement_rate": "1.45%",
+      "total_clicks": 95,
+      "total_bookings_tracked": 4,
+      "total_ad_spend_vnd": 0,
+      "actual_revenue_vnd": 2400000,
+      "roi": "Không đo lường được hiệu quả kinh doanh, lãng phí thời gian nhân sự"
+    },
+    "marketing_team": {
+      "name": "Đội ngũ Marketing Chiến dịch (Campaign-driven)",
+      "posting_frequency": "2 bài / tuần (Tổng 8 bài / tháng)",
+      "characteristics": "Nội dung chất lượng cao theo mô hình AIDA, Food storytelling, Video Reel chuyên nghiệp, Minigame có quà tặng, nhắm mục tiêu chuẩn xác (Target Audience), gắn mã UTM và Landing Page đặt bàn, có ngân sách Ads tối ưu.",
+      "total_posts": 8,
+      "avg_paid_reach": 23500,
+      "total_reach": 188000,
+      "avg_engagement_rate": "7.82%",
+      "total_clicks": 1840,
+      "total_bookings_tracked": 312,
+      "total_ad_spend_vnd": 12000000,
+      "actual_revenue_vnd": 187200000,
+      "roi": "15.6x doanh thu trên chi phí quảng cáo (Chứng minh marketing mang lại khách thật)"
+    }
+  },
+  "weekly_breakdown": [
+    {
+      "week_number": 1,
+      "theme": "Tuần 1: Nhận thức (Awareness) - Ra mắt Thực Đơn Mùa Đông",
+      "restaurant_posts_count": 10,
+      "restaurant_reach": 3150,
+      "restaurant_engagements": 142,
+      "restaurant_bookings": 1,
+      "marketing_posts_count": 2,
+      "marketing_reach": 41200,
+      "marketing_engagements": 3140,
+      "marketing_bookings": 64
+    },
+    {
+      "week_number": 2,
+      "theme": "Tuần 2: Thích thú (Interest) - Minigame & Hương vị độc quyền",
+      "restaurant_posts_count": 10,
+      "restaurant_reach": 3320,
+      "restaurant_engagements": 165,
+      "restaurant_bookings": 0,
+      "marketing_posts_count": 2,
+      "marketing_reach": 46500,
+      "marketing_engagements": 3890,
+      "marketing_bookings": 78
+    },
+    {
+      "week_number": 3,
+      "theme": "Tuần 3: Khao khát (Desire) - Trải nghiệm KOL & Ưu đãi Early Bird",
+      "restaurant_posts_count": 10,
+      "restaurant_reach": 2980,
+      "restaurant_engagements": 128,
+      "restaurant_bookings": 2,
+      "marketing_posts_count": 2,
+      "marketing_reach": 52100,
+      "marketing_engagements": 4210,
+      "marketing_bookings": 92
+    },
+    {
+      "week_number": 4,
+      "theme": "Tuần 4: Hành động (Action) - Flash Sale Giờ Vàng Đặt Bàn Tiệc",
+      "restaurant_posts_count": 10,
+      "restaurant_reach": 3350,
+      "restaurant_engagements": 175,
+      "restaurant_bookings": 1,
+      "marketing_posts_count": 2,
+      "marketing_reach": 48200,
+      "marketing_engagements": 3920,
+      "marketing_bookings": 78
+    }
+  ],
+  "sample_posts": [
+    {
+      "id": "FB-MKT-01",
+      "creator": "Đội Marketing",
+      "date": "2026-11-03",
+      "post_type": "Video Reel / Food Storytelling",
+      "title": "Ra mắt 'Set Lẩu Nấm & Bò Wagyu Tuyết Hoa' - Ấm Lòng Ngày Se Lạnh",
+      "content": "✨ Khi cơn gió đầu mùa ùa về, không gì tuyệt vời hơn tiếng nước lẩu nấm sôi sùng sục và từng lát bò Wagyu mềm ngọt tan trong miệng...\n🎁 TẶNG NGAY VOUCHER 200.000Đ khi đặt bàn trước qua link hôm nay!\n👉 Nhấn để nhận mã và giữ chỗ: https://hanghuyenbistro.vn/uu-dai-mua-dong?utm_source=fb_marketing_ads&utm_campaign=winter_launch",
+      "reach": 24800,
+      "likes": 1650,
+      "comments": 230,
+      "shares": 95,
+      "clicks": 280,
+      "bookings": 46,
+      "ad_spend_vnd": 1800000,
+      "evaluation": "Hiệu quả xuất sắc (A+): Hình ảnh điện ảnh, kích hoạt cảm xúc thèm ăn, CTA rõ ràng gắn link UTM đo được 46 bàn đặt."
+    },
+    {
+      "id": "FB-OPS-01",
+      "creator": "Nhà hàng tự đăng",
+      "date": "2026-11-03",
+      "post_type": "Ảnh chụp điện thoại ngẫu hứng",
+      "title": "Hôm nay rau củ về tươi ngon lắm mọi người ơi ghé ăn nhé",
+      "content": "Rau cải nấm kim châm nhập sáng nay tươi rói, bà con cô bác ghé Hằng Huyền ăn lẩu ủng hộ tụi em nha! #food #restaurant #saigon",
+      "reach": 340,
+      "likes": 18,
+      "comments": 2,
+      "shares": 0,
+      "clicks": 3,
+      "bookings": 0,
+      "ad_spend_vnd": 0,
+      "evaluation": "Kém hiệu quả (D): Ảnh thiếu ánh sáng, không có ưu đãi cụ thể, không có đường dẫn đặt chỗ, không chi tiêu quảng cáo."
+    },
+    {
+      "id": "FB-MKT-02",
+      "creator": "Đội Marketing",
+      "date": "2026-11-07",
+      "post_type": "Minigame Tương tác & Voucher",
+      "title": "🎯 MINI GAME: Tìm mảnh ghép hoàn hảo - Rinh Voucher 500K",
+      "content": "Bạn thuộc team 'Lẩu cay nồng' hay 'Nướng thơm lừng'?\n1️⃣ Thả cảm xúc & Tag 2 người bạn muốn rủ đi ăn cùng\n2️⃣ Truy cập link nhận ngay mã giảm giá độc quyền cho bàn từ 4 người\nLink nhận mã: https://hanghuyenbistro.vn/uu-dai-mua-dong?utm_source=fb_marketing_ads&utm_campaign=minigame_w2",
+      "reach": 28600,
+      "likes": 2100,
+      "comments": 480,
+      "shares": 190,
+      "clicks": 340,
+      "bookings": 52,
+      "ad_spend_vnd": 2000000,
+      "evaluation": "Tương tác lan tỏa cao (A): Minigame kích thích gắn thẻ bạn bè giúp giảm chi phí mỗi lượt tương tác, kéo lượng truy cập landing page tăng vọt."
+    },
+    {
+      "id": "FB-OPS-02",
+      "creator": "Nhà hàng tự đăng",
+      "date": "2026-11-07",
+      "post_type": "Thông báo nội bộ",
+      "title": "Tuyển dụng phục vụ ca tối",
+      "content": "Quán cần tuyển gấp 3 bạn phục vụ ca từ 17h-23h, lương thưởng thoả thuận. Bạn nào cần việc inbox quán nha.",
+      "reach": 210,
+      "likes": 8,
+      "comments": 1,
+      "shares": 1,
+      "clicks": 0,
+      "bookings": 0,
+      "ad_spend_vnd": 0,
+      "evaluation": "Nội dung vận hành (C): Bài tuyển dụng phục vụ cho vận hành, làm loãng trải nghiệm của khách hàng xem món ăn trên Fanpage."
+    }
+  ]
+}

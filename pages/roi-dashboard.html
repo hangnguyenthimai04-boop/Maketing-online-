@@ -1,0 +1,168 @@
+<!-- TRANG 7: ĐO LƯỜNG HIỆU QUẢ & ROI DOANH THU (Mosaic Tailwind Style) -->
+<section class="space-y-6">
+  <div class="bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 dark:text-green-400 bg-green-500/15 px-2.5 py-1 rounded-full mb-2">
+        <i class="fa-solid fa-sack-dollar"></i> Business Impact &amp; Conversion Funnel
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100">
+        Bảng Đo Lường Hiệu Quả: Từ Lượt Xem Đến Doanh Thu Thật
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Chứng minh marketing không chỉ đem lại lượt thích (Likes) mà mang lại <strong>khách thật, bàn đặt thật và doanh thu <span data-kpi="total-revenue-short">187.2M</span> VNĐ</strong> (tự động đồng bộ từ SQLite).
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <span class="text-xs bg-green-500/15 text-green-700 dark:text-green-400 font-bold px-3 py-1.5 rounded-lg">
+        ROAS: <span data-kpi="roas-value">15.6x</span>
+      </span>
+      <button onclick="openVoucherAdminWithAuth()" class="px-3.5 py-1.5 bg-gray-900 hover:bg-gray-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white font-semibold rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+        <i class="fa-solid fa-sliders"></i> Quản Trị Kho Voucher (Cần PIN)
+      </button>
+    </div>
+  </div>
+
+  <!-- Funnel KPI 5-Step Cards (Auto-Updating via data-kpi) -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs text-center">
+      <div class="text-[11px] font-semibold text-gray-400 uppercase">1. Lượt Xem (Reach)</div>
+      <div class="text-2xl font-bold text-gray-800 dark:text-gray-100 mt-1.5" data-kpi="funnel-reach">210.8K</div>
+      <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Hiển thị Facebook &amp; Maps</div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs text-center">
+      <div class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 uppercase">2. Lượt Nhấp (Clicks)</div>
+      <div class="text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1.5">1,935</div>
+      <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">CTR đạt 0.92%</div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs text-center">
+      <div class="text-[11px] font-semibold text-violet-600 dark:text-violet-400 uppercase">3. Nhận Voucher</div>
+      <div class="text-2xl font-bold text-violet-600 dark:text-violet-400 mt-1.5">520</div>
+      <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">28.5% chuyển đổi web</div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs text-center">
+      <div class="text-[11px] font-semibold text-yellow-600 dark:text-yellow-400 uppercase">4. Đặt Bàn (Booking)</div>
+      <div class="text-2xl font-bold text-yellow-600 dark:text-yellow-400 mt-1.5" data-kpi="funnel-bookings">316</div>
+      <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Bàn đặt có ngày giờ</div>
+    </div>
+
+    <div class="bg-violet-600 text-white p-4 rounded-xl shadow-xs text-center col-span-2 md:col-span-1">
+      <div class="text-[11px] font-semibold text-violet-200 uppercase">5. Khách Đến Ăn Thật</div>
+      <div class="text-2xl font-bold text-white mt-1.5"><span data-kpi="funnel-arrived">248</span> Bàn</div>
+      <div class="text-[11px] text-violet-100 mt-1">Quét mã dùng voucher (78.5%)</div>
+    </div>
+  </div>
+
+  <!-- Financial Proof & Funnel Chart -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-7 bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs">
+      <h3 class="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wider mb-1">
+        Phễu Chuyển Đổi Thực Tế (Conversion Funnel)
+      </h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Minh họa trực quan từng bước lọc khách hàng từ Online đến Offline.</p>
+      <div class="h-64 relative">
+        <canvas id="chart-funnel"></canvas>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs flex flex-col justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wider mb-4">
+          Bảng Hiệu Quả Tài Chính Chiến Dịch
+        </h3>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900/40">
+            <span class="text-gray-600 dark:text-gray-300 font-medium">Tổng ngân sách Marketing (Ads + Minigame):</span>
+            <span class="font-bold text-gray-800 dark:text-gray-100">12,000,000 đ</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900/40">
+            <span class="text-gray-600 dark:text-gray-300 font-medium">Tổng số bàn đến ăn tại nhà hàng:</span>
+            <span class="font-bold text-gray-800 dark:text-gray-100"><span data-kpi="funnel-arrived">248</span> bàn</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900/40">
+            <span class="text-gray-600 dark:text-gray-300 font-medium">Giá trị trung bình mỗi hóa đơn (AOV):</span>
+            <span class="font-bold text-gray-800 dark:text-gray-100">755,000 đ</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900/40">
+            <span class="text-gray-600 dark:text-gray-300 font-medium">Chi phí để có 1 bàn ăn thực tế (CPA):</span>
+            <span class="font-bold text-green-600 dark:text-green-400">48,387 đ / bàn</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-green-500/15 border border-green-500/30">
+            <span class="text-green-800 dark:text-green-300 font-bold">Tổng doanh thu thực tế thu về:</span>
+            <span class="font-bold text-green-700 dark:text-green-300 text-base" data-kpi="total-revenue-full">187,200,000 đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 bg-yellow-500/10 rounded-xl border border-yellow-500/20 text-xs text-yellow-800 dark:text-yellow-300 mt-4">
+        <i class="fa-solid fa-circle-info mr-1"></i>
+        <strong>Kết luận thuyết phục giảng viên:</strong> Với mỗi 1 đồng ngân sách chi cho Marketing chiến dịch, nhà hàng thu lại <strong data-kpi="roas-value">15.6x</strong> doanh thu thực tại quầy thu ngân.
+      </div>
+    </div>
+  </div>
+
+  <!-- Live SQLite UTM Attribution Breakdown -->
+  <div class="bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100 dark:border-gray-700/60">
+      <div>
+        <h3 class="text-sm font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+          <i class="fa-solid fa-database text-violet-500"></i> Tổng Hợp Theo Nguồn UTM Trong Database SQLite (Thời Gian Thực)
+        </h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Số liệu truy vấn trực tiếp từ bảng <code>customer_bookings</code> thông qua <code>GET /api/stats</code></p>
+      </div>
+      <a href="index.html?page=promo-landing&utm_source=fb_marketing_ads"
+         onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'fb_marketing_ads' })"
+         class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 transition flex items-center gap-1.5">
+        <i class="fa-solid fa-plus"></i> Đặt Bàn Mới Để Test Tăng Số Liệu
+      </a>
+    </div>
+    <div id="live-utm-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+  </div>
+
+  <!-- Real Bookings Table with UTM Filter -->
+  <div class="bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-green-500"></i> Dữ Liệu Khách Đặt Bàn &amp; Quét Mã Giảm Giá Thực Tế
+        </h3>
+        <span class="text-xs text-gray-500 dark:text-gray-400">Số điện thoại được che giấu tự động theo DSGVO/GDPR &bull; Bấm vào mã Voucher để mở lại trang ưu đãi</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="roi-utm-filter" onchange="filterRoiBookings()" class="text-xs border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 bg-white dark:bg-gray-900 font-medium text-gray-700 dark:text-gray-200 focus:border-violet-500 focus:outline-none">
+          <option value="all">Tất cả nguồn UTM</option>
+          <option value="fb_marketing_ads">Facebook Ads (fb_marketing_ads)</option>
+          <option value="fb_marketing_organic">Minigame / KOC (fb_marketing_organic)</option>
+          <option value="fb_restaurant_organic">Quán tự đăng (fb_restaurant_organic)</option>
+          <option value="google_maps">Google Maps (google_maps)</option>
+          <option value="direct">Truy cập trực tiếp (direct)</option>
+        </select>
+        <button onclick="refreshRoiData()" class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition">
+          <i class="fa-solid fa-arrows-rotate"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-lg border border-gray-200/70 dark:border-gray-700/60">
+      <table class="w-full text-xs text-left text-gray-600 dark:text-gray-300">
+        <thead class="text-[11px] text-gray-500 dark:text-gray-400 uppercase bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700/60">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Mã Đặt Bàn</th>
+            <th class="px-4 py-3 font-semibold">Khách Hàng</th>
+            <th class="px-4 py-3 font-semibold">Số Khách</th>
+            <th class="px-4 py-3 font-semibold">Mã Voucher</th>
+            <th class="px-4 py-3 font-semibold">Nguồn UTM</th>
+            <th class="px-4 py-3 font-semibold">Hóa Đơn</th>
+            <th class="px-4 py-3 font-semibold">Trạng Thái</th>
+          </tr>
+        </thead>
+        <tbody id="bookings-table-body" class="divide-y divide-gray-100 dark:divide-gray-700/60"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

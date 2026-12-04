@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hằng Huyền Bistro - Marketing Online &amp; Đo Lường Hiệu Quả Nhà Hàng</title>
+
+  <!-- Theme & Sidebar initialization (Mosaic pattern - prevents FOUC) -->
+  <script>
+    if (localStorage.theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN + Mosaic Theme Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            gray: {
+              50: '#f9fafb',
+              100: '#f3f4f6',
+              200: '#e5e7eb',
+              300: '#bfc4cd',
+              400: '#9ca3af',
+              500: '#6b7280',
+              600: '#4b5563',
+              700: '#374151',
+              800: '#1f2937',
+              900: '#111827',
+              950: '#030712',
+            },
+            violet: {
+              50: '#f1eeff',
+              100: '#e6e1ff',
+              200: '#d2cbff',
+              300: '#b7acff',
+              400: '#9c8cff',
+              500: '#8470ff',
+              600: '#755ff8',
+              700: '#5d47de',
+              800: '#4634b1',
+              900: '#2f227c',
+              950: '#1c1357',
+            },
+            sky: {
+              50: '#e3f3ff',
+              100: '#d1ecff',
+              200: '#b6e1ff',
+              300: '#a0d7ff',
+              400: '#7bc8ff',
+              500: '#67bfff',
+              600: '#56b1f3',
+              700: '#3193da',
+              800: '#1c71ae',
+              900: '#124d79',
+              950: '#0b324f',
+            },
+            green: {
+              50: '#d2ffe2',
+              100: '#b1fdcd',
+              200: '#8bf0b0',
+              300: '#67e294',
+              400: '#4bd37d',
+              500: '#3ec972',
+              600: '#34bd68',
+              700: '#239f52',
+              800: '#15773a',
+              900: '#0f5429',
+              950: '#0a3f1e',
+            },
+            red: {
+              50: '#ffe8e8',
+              100: '#ffd1d1',
+              200: '#ffb2b2',
+              300: '#ff9494',
+              400: '#ff7474',
+              500: '#ff5656',
+              600: '#fa4949',
+              700: '#e63939',
+              800: '#c52727',
+              900: '#941818',
+              950: '#600f0f',
+            },
+            yellow: {
+              50: '#fff2c9',
+              100: '#ffe7a0',
+              200: '#ffe081',
+              300: '#ffd968',
+              400: '#f7cd4c',
+              500: '#f0bb33',
+              600: '#dfad2b',
+              700: '#bc9021',
+              800: '#816316',
+              900: '#4f3d0e',
+              950: '#342809',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Inter (Mosaic Template Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="images/logo-bistro.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-inter antialiased bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 sidebar-expanded">
+  <script>
+    if (localStorage.getItem('sidebar-expanded') === 'false') {
+      document.body.classList.remove('sidebar-expanded');
+    } else {
+      document.body.classList.add('sidebar-expanded');
+    }
+  </script>
+
+  <!-- Page Wrapper (Mosaic App Shell) -->
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-gray-900/30 z-40 lg:hidden hidden transition-opacity duration-200"></div>
+
+    <!-- LEFT SIDEBAR (Mosaic Style) -->
+    <aside id="sidebar" class="flex flex-col absolute z-50 left-0 top-0 lg:static lg:left-auto lg:top-auto -translate-x-64 lg:translate-x-0 h-[100dvh] overflow-y-auto no-scrollbar w-64 shrink-0 bg-white dark:bg-gray-800 p-4 transition-all duration-200 ease-in-out border-r border-gray-200 dark:border-gray-700/60 lg:rounded-r-2xl shadow-xs">
+
+      <!-- Sidebar Header -->
+      <div class="flex items-center justify-between mb-8 pr-1 sm:px-1.5">
+        <a href="index.html?page=overview" onclick="return navigateFromLink(event, 'overview')" class="flex items-center gap-3 min-w-0 group">
+          <div class="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="images/logo-bistro.svg" alt="Logo Hằng Huyền Bistro" class="w-8 h-8 rounded-lg object-cover">
+          </div>
+          <div class="sidebar-label min-w-0">
+            <div class="text-sm font-bold text-gray-800 dark:text-gray-100 truncate flex items-center gap-1.5">
+              <span>Hằng Huyền</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400">Q.1</span>
+            </div>
+            <div class="text-[11px] text-gray-400 dark:text-gray-500 truncate">F&amp;B Marketing Hub</div>
+          </div>
+        </a>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 p-1">
+          <span class="sr-only">Đóng menu</span>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M10.7 18.7l1.4-1.4L7.8 13H20v-2H7.8l4.3-4.3-1.4-1.4L4 12z" /></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Groups -->
+      <div class="space-y-6 flex-1">
+        <!-- Group 1: 7-Step Marketing Pages -->
+        <div>
+          <h3 class="text-[11px] uppercase text-gray-400 dark:text-gray-500 font-semibold pl-3 mb-2">
+            <span class="sidebar-group-title-dots hidden text-center w-5">•••</span>
+            <span class="sidebar-group-title-full">Luồng Phân Tích (7 Bước)</span>
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a href="index.html?page=overview" onclick="return navigateFromLink(event, 'overview')" data-page="overview" id="nav-overview"
+                 class="nav-btn sidebar-nav-item active-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-solid fa-chart-pie w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">1. Tổng Quan Hệ Thống</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')" data-page="google-maps" id="nav-google-maps"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-solid fa-location-dot w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">2. Audit Google Maps</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=facebook-page" onclick="return navigateFromLink(event, 'facebook-page')" data-page="facebook-page" id="nav-facebook-page"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-brands fa-facebook w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">3. Kênh Fanpage (Meta)</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=marketing-campaigns" onclick="return navigateFromLink(event, 'marketing-campaigns')" data-page="marketing-campaigns" id="nav-marketing-campaigns"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-solid fa-bullhorn w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">4. Chiến Dịch Marketing</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=content-calendar" onclick="return navigateFromLink(event, 'content-calendar')" data-page="content-calendar" id="nav-content-calendar"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-regular fa-calendar-days w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">5. Kế Hoạch 4 Tuần</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=promo-landing" onclick="return navigateFromLink(event, 'promo-landing')" data-page="promo-landing" id="nav-promo-landing"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-solid fa-gift w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">6. Khuyến Mãi &amp; Đặt Bàn</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" data-page="roi-dashboard" id="nav-roi-dashboard"
+                 class="nav-btn sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition">
+                <i class="sidebar-icon fa-solid fa-arrow-trend-up w-4 text-center shrink-0 text-gray-400 dark:text-gray-500"></i>
+                <span class="sidebar-label truncate">7. Đo Lường ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Group 2: Live Sync & Governance -->
+        <div>
+          <h3 class="text-[11px] uppercase text-gray-400 dark:text-gray-500 font-semibold pl-3 mb-2">
+            <span class="sidebar-group-title-dots hidden text-center w-5">•••</span>
+            <span class="sidebar-group-title-full">Tự Động Hóa &amp; Quản Trị</span>
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <button type="button" onclick="openIntegrationsModal()"
+                      class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition text-left">
+                <span class="flex items-center gap-3 min-w-0">
+                  <i class="fa-solid fa-rotate text-violet-500 w-4 text-center shrink-0"></i>
+                  <span class="sidebar-label truncate">Kết Nối Meta &amp; Google</span>
+                </span>
+                <span id="sidebar-sync-dot" class="sidebar-label w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openVoucherAdminWithAuth()"
+                      class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition text-left">
+                <i class="fa-solid fa-sliders text-yellow-600 w-4 text-center shrink-0"></i>
+                <span class="sidebar-label truncate">Quản Trị Kho Voucher</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openGlossaryModal()"
+                      class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition text-left">
+                <i class="fa-solid fa-book-bookmark text-sky-600 w-4 text-center shrink-0"></i>
+                <span class="sidebar-label truncate">Tra Cứu Thuật Ngữ</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openDatenschutzModal()"
+                      class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/40 transition text-left">
+                <i class="fa-solid fa-shield-halved text-green-600 w-4 text-center shrink-0"></i>
+                <span class="sidebar-label truncate">DSGVO / GDPR</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar Expand / Collapse Footer (Mosaic Desktop Toggle) -->
+      <div class="pt-4 mt-4 border-t border-gray-100 dark:border-gray-700/60 hidden lg:flex items-center justify-end">
+        <button type="button" onclick="toggleDesktopSidebar()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/40 transition">
+          <span class="sidebar-label">Thu gọn thanh bên</span>
+          <svg class="sidebar-collapse-icon shrink-0 fill-current text-gray-400 dark:text-gray-500 transition-transform duration-200" width="16" height="16" viewBox="0 0 16 16">
+            <path d="M15 16a1 1 0 0 1-1-1V1a1 1 0 1 1 2 0v14a1 1 0 0 1-1 1ZM8.586 7H1a1 1 0 1 0 0 2h7.586l-2.793 2.793a1 1 0 1 0 1.414 1.414l4.5-4.5A.997.997 0 0 0 12 8.01M11.924 7.617a.997.997 0 0 0-.217-.324l-4.5-4.5a1 1 0 0 0-1.414 1.414L8.586 7M12 7.99a.996.996 0 0 0-.076-.373Z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+
+      <!-- STICKY TOP HEADER (Mosaic Style) -->
+      <header class="sticky top-0 before:absolute before:inset-0 before:backdrop-blur-md before:bg-gray-100/90 dark:before:bg-gray-900/90 before:-z-10 z-30 border-b border-gray-200 dark:border-gray-700/60">
+        <div class="px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 gap-3">
+
+            <!-- Header Left: Hamburger + Context + Live Auto-Sync Status -->
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="toggleMobileSidebar(true)" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 lg:hidden shrink-0" aria-label="Mở menu">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <rect x="4" y="5" width="16" height="2" />
+                  <rect x="4" y="11" width="16" height="2" />
+                  <rect x="4" y="17" width="16" height="2" />
+                </svg>
+              </button>
+
+              <!-- SQLite / Live Sync Status Pill -->
+              <span id="backend-status-badge" class="inline-flex items-center gap-1.5 bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span>HỆ THỐNG F&amp;B</span>
+              </span>
+
+              <!-- Live Auto-Sync KPI Chip -->
+              <div class="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 rounded-full px-3 py-1 text-xs shadow-xs min-w-0">
+                <span id="kpi-sync-indicator" class="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0"></span>
+                <span class="text-gray-500 dark:text-gray-400 truncate">
+                  Auto-Sync KPI: <strong id="kpi-last-synced" class="text-gray-800 dark:text-gray-100 font-semibold">Đang đồng bộ...</strong>
+                </span>
+                <button type="button" onclick="syncAllKPIsNow(true)" id="btn-sync-kpi-now" title="Đồng bộ ngay dữ liệu Meta, Google & SQLite"
+                        class="text-violet-600 dark:text-violet-400 hover:text-violet-700 font-semibold inline-flex items-center gap-1 pl-2 border-l border-gray-200 dark:border-gray-700 shrink-0">
+                  <i id="sync-kpi-spinner" class="fa-solid fa-arrows-rotate text-[11px]"></i>
+                  <span class="hidden xl:inline">Đồng bộ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Header Right: Search, Meta/GG Config, Notifications, Help, Theme Toggle, Profile -->
+            <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+              <!-- Quick Search / Jump -->
+              <button type="button" onclick="openQuickSearchModal()" title="Tìm nhanh trang / voucher (Ctrl+K)"
+                      class="w-8 h-8 flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 border border-gray-200 dark:border-gray-700/60 rounded-full transition shadow-xs">
+                <span class="sr-only">Tìm kiếm</span>
+                <svg class="fill-current text-gray-500 dark:text-gray-400" width="15" height="15" viewBox="0 0 16 16">
+                  <path d="M7 14c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7ZM7 2C4.243 2 2 4.243 2 7s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5Z" />
+                  <path d="m13.314 11.9 2.393 2.393a.999.999 0 1 1-1.414 1.414L11.9 13.314a8.019 8.019 0 0 0 1.414-1.414Z" />
+                </svg>
+              </button>
+
+              <!-- Integration Settings Button -->
+              <button type="button" onclick="openIntegrationsModal()" title="Cấu hình tự động lấy dữ liệu Meta & Google"
+                      class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 border border-gray-200 dark:border-gray-700/60 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-xs transition">
+                <i class="fa-solid fa-plug text-violet-500"></i>
+                <span>Meta &amp; Google API</span>
+              </button>
+
+              <!-- Notifications Dropdown -->
+              <div class="relative inline-flex" id="dropdown-notif-wrap">
+                <button type="button" onclick="toggleHeaderDropdown('dropdown-notif-menu')"
+                        class="w-8 h-8 flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 border border-gray-200 dark:border-gray-700/60 rounded-full transition shadow-xs relative">
+                  <span class="sr-only">Thông báo đồng bộ</span>
+                  <i class="fa-regular fa-bell text-gray-500 dark:text-gray-400 text-sm"></i>
+                  <span id="notif-dot" class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-gray-100 dark:border-gray-900 rounded-full"></span>
+                </button>
+                <div id="dropdown-notif-menu" class="hidden origin-top-right absolute right-0 top-full mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 rounded-xl shadow-lg py-2 z-50">
+                  <div class="text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase px-4 pt-1 pb-2 border-b border-gray-100 dark:border-gray-700/60 flex items-center justify-between">
+                    <span>Cập Nhật KPI Tự Động</span>
+                    <button type="button" onclick="syncAllKPIsNow(true)" class="text-violet-600 dark:text-violet-400 hover:underline lowercase font-medium">đồng bộ ngay</button>
+                  </div>
+                  <div id="header-sync-feed" class="divide-y divide-gray-100 dark:divide-gray-700/60 max-h-64 overflow-y-auto text-xs">
+                    <div class="px-4 py-3 text-gray-500">Đang khởi tạo luồng đồng bộ KPI...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Help / Glossary Button -->
+              <button type="button" onclick="openGlossaryModal()" title="Tra cứu thuật ngữ & GDPR"
+                      class="w-8 h-8 flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 border border-gray-200 dark:border-gray-700/60 rounded-full transition shadow-xs">
+                <i class="fa-solid fa-book-bookmark text-gray-500 dark:text-gray-400 text-xs"></i>
+              </button>
+
+              <!-- Dark/Light Theme Toggle (Mosaic ThemeToggle) -->
+              <button type="button" onclick="toggleThemeMode()" title="Đổi giao diện Sáng / Tối"
+                      class="w-8 h-8 flex items-center justify-center bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 border border-gray-200 dark:border-gray-700/60 rounded-full transition shadow-xs">
+                <svg class="w-4 h-4 fill-current text-gray-500 dark:hidden" viewBox="0 0 16 16">
+                  <path d="M8 0a1 1 0 0 1 1 1v.5a1 1 0 1 1-2 0V1a1 1 0 0 1 1-1ZM8 13a1 1 0 0 1 1 1v.5a1 1 0 1 1-2 0V14a1 1 0 0 1 1-1Zm8-5a1 1 0 0 1-1 1h-.5a1 1 0 1 1 0-2H15a1 1 0 0 1 1 1ZM3 8a1 1 0 0 1-1 1h-.5a1 1 0 1 1 0-2H2a1 1 0 0 1 1 1Zm9.657-5.657a1 1 0 0 1 0 1.414l-.354.354a1 1 0 1 1-1.414-1.414l.354-.354a1 1 0 0 1 1.414 0ZM5.111 11.889a1 1 0 0 1 0 1.414l-.354.354a1 1 0 1 1-1.414-1.414l.354-.354a1 1 0 0 1 1.414 0Zm7.546 1.414a1 1 0 0 1-1.414 0l-.354-.354a1 1 0 0 1 1.414-1.414l.354.354a1 1 0 0 1 0 1.414ZM5.111 4.111a1 1 0 0 1-1.414 0l-.354-.354A1 1 0 0 1 4.757 2.343l.354.354a1 1 0 0 1 0 1.414ZM8 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                </svg>
+                <svg class="w-4 h-4 fill-current text-gray-400 hidden dark:block" viewBox="0 0 16 16">
+                  <path d="M11.875 4.339a.75.75 0 0 0-.897-.295 5.25 5.25 0 0 1-6.512 6.512.75.75 0 0 0-.968.968A6.75 6.75 0 0 0 12.17 5.236a.75.75 0 0 0-.295-.897Z" />
+                </svg>
+              </button>
+
+              <hr class="w-px h-6 bg-gray-200 dark:bg-gray-700/60 border-none hidden sm:block">
+
+              <!-- Primary CTA: Book Table -->
+              <a href="index.html?page=promo-landing" onclick="return navigateFromLink(event, 'promo-landing')"
+                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:hover:bg-white text-gray-100 dark:text-gray-800 text-xs font-semibold shadow-xs transition whitespace-nowrap">
+                <i class="fa-solid fa-chair"></i>
+                <span class="hidden sm:inline">Đặt Bàn Ngay</span>
+              </a>
+
+              <!-- Profile / Admin Menu -->
+              <div class="relative inline-flex" id="dropdown-profile-wrap">
+                <button type="button" onclick="toggleHeaderDropdown('dropdown-profile-menu')" class="inline-flex items-center gap-2 group">
+                  <img src="images/logo-bistro.svg" alt="Hằng Huyền Bistro" class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 object-cover">
+                  <div class="hidden xl:flex items-center truncate">
+                    <span class="truncate text-xs font-medium text-gray-700 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white">Hằng Huyền Bistro</span>
+                    <svg class="w-3 h-3 shrink-0 ml-1 fill-current text-gray-400" viewBox="0 0 12 12"><path d="M5.9 11.4L.5 6l1.4-1.4 4 4 4-4L11.3 6z" /></svg>
+                  </div>
+                </button>
+                <div id="dropdown-profile-menu" class="hidden origin-top-right absolute right-0 top-full mt-2 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 rounded-xl shadow-lg py-1.5 z-50 text-xs">
+                  <div class="px-3.5 py-2 border-b border-gray-100 dark:border-gray-700/60">
+                    <div class="font-semibold text-gray-800 dark:text-gray-100">Hằng Huyền Bistro &amp; Grill</div>
+                    <div class="text-[11px] text-gray-400 italic">Chi nhánh Bến Thành, Q.1</div>
+                  </div>
+                  <button type="button" onclick="openIntegrationsModal(); toggleHeaderDropdown('dropdown-profile-menu')" class="w-full text-left px-3.5 py-2 text-violet-600 dark:text-violet-400 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-plug w-4"></i> Cấu hình Meta &amp; Google
+                  </button>
+                  <button type="button" onclick="openVoucherAdminWithAuth(); toggleHeaderDropdown('dropdown-profile-menu')" class="w-full text-left px-3.5 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-sliders w-4 text-yellow-600"></i> Quản Trị Kho Voucher
+                  </button>
+                  <button type="button" onclick="openGdprModal(); toggleHeaderDropdown('dropdown-profile-menu')" class="w-full text-left px-3.5 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-cookie-bite w-4 text-yellow-500"></i> Cài Đặt Cookie (GDPR)
+                  </button>
+                  <button type="button" onclick="openImpressumModal(); toggleHeaderDropdown('dropdown-profile-menu')" class="w-full text-left px-3.5 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced w-4 text-sky-500"></i> Impressum Pháp Lý
+                  </button>
+                  <button type="button" onclick="window.print()" class="w-full text-left px-3.5 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-print w-4 text-gray-400"></i> In Báo Cáo PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </header>
+
+      <!-- Toast Notification -->
+      <div id="voucher-toast" class="fixed top-20 right-6 z-50 bg-gray-900/95 dark:bg-gray-800 text-white px-4 py-3 rounded-xl shadow-xl border border-violet-500/40 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-lg bg-violet-500 text-white flex items-center justify-center font-bold text-sm shrink-0">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+          <div id="toast-title" class="font-bold text-xs text-violet-300">THÔNG BÁO HỆ THỐNG</div>
+          <div id="toast-message" class="text-xs text-gray-200"></div>
+        </div>
+      </div>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="grow">
+        <div class="px-4 sm:px-6 lg:px-8 py-6 w-full max-w-[96rem] mx-auto space-y-6">
+
+          <!-- UNIFIED AUTO-SYNC KPI BAR (Cập nhật trực tiếp trên giao diện không cần check nhiều nơi) -->
+          <section id="unified-kpi-hub" class="bg-white dark:bg-gray-800 rounded-xl shadow-xs border border-gray-200/70 dark:border-gray-700/60 p-4 sm:p-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 mb-4 border-b border-gray-100 dark:border-gray-700/60">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400">
+                  <i class="fa-solid fa-satellite-dish text-sm"></i>
+                </span>
+                <div>
+                  <h2 class="text-sm font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2 flex-wrap">
+                    <span>Trung Tâm KPI Tự Động Đa Kênh (Google Maps • Meta Facebook • SQLite ROI)</span>
+                    <span id="hub-autosync-badge" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400">
+                      <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Tự động cập nhật (15s)
+                    </span>
+                  </h2>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Theo dõi số liệu tập trung tại một màn hình duy nhất; thay đổi từ đơn đặt bàn, Google hoặc Meta sẽ tự động cập nhật tức thì.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleAutoSyncKPI()" id="btn-toggle-autosync"
+                        class="px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/40 transition">
+                  Auto-Sync: <strong id="autosync-state-text" class="text-green-600 dark:text-green-400">BẬT</strong>
+                </button>
+                <button type="button" onclick="syncAllKPIsNow(true)"
+                        class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrows-rotate"></i> Đồng Bộ Ngay
+                </button>
+                <button type="button" onclick="openIntegrationsModal()"
+                        class="px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:hover:bg-white text-white dark:text-gray-800 text-xs font-semibold shadow-xs transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-key"></i> Cài Token Meta / Google
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <!-- Card 1: Google Maps -->
+              <div id="kpi-card-google" class="p-4 rounded-xl bg-gray-50/80 dark:bg-gray-900/40 border border-gray-200/70 dark:border-gray-700/50 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                    <i class="fa-solid fa-location-dot text-red-500"></i>
+                    <span>Google Maps</span>
+                  </div>
+                  <div class="mt-1 flex items-baseline gap-2">
+                    <span data-kpi="google-rating" class="text-2xl font-bold text-gray-800 dark:text-gray-100">4.25</span>
+                    <span class="text-xs font-semibold text-yellow-500">★</span>
+                    <span data-kpi="google-reviews" class="text-xs font-medium text-gray-500 dark:text-gray-400">128 đánh giá</span>
+                  </div>
+                  <div id="kpi-source-google" class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 truncate">Nguồn: SQLite + Google API</div>
+                </div>
+                <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')" class="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-violet-600 shrink-0 transition" title="Mở Audit Google Maps">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+
+              <!-- Card 2: Meta / Facebook -->
+              <div id="kpi-card-meta" class="p-4 rounded-xl bg-gray-50/80 dark:bg-gray-900/40 border border-gray-200/70 dark:border-gray-700/50 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                    <i class="fa-brands fa-meta text-sky-600"></i>
+                    <span>Meta / Facebook</span>
+                  </div>
+                  <div class="mt-1 flex items-baseline gap-2">
+                    <span data-kpi="meta-reach" class="text-2xl font-bold text-gray-800 dark:text-gray-100">47.0K</span>
+                    <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400">/tuần</span>
+                  </div>
+                  <div id="kpi-source-meta" class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 truncate">2 Ads + 10 Organic • Meta API</div>
+                </div>
+                <a href="index.html?page=marketing-campaigns" onclick="return navigateFromLink(event, 'marketing-campaigns')" class="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-violet-600 shrink-0 transition" title="Mở Chiến Dịch Meta">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+
+              <!-- Card 3: Đặt bàn SQLite -->
+              <div id="kpi-card-bookings" class="p-4 rounded-xl bg-gray-50/80 dark:bg-gray-900/40 border border-gray-200/70 dark:border-gray-700/50 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                    <i class="fa-solid fa-chair text-violet-500"></i>
+                    <span>Đặt Bàn Thực Tế</span>
+                  </div>
+                  <div class="mt-1 flex items-baseline gap-2">
+                    <span data-kpi="funnel-bookings" class="text-2xl font-bold text-gray-800 dark:text-gray-100">316</span>
+                    <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300"><span data-kpi="funnel-arrived">248</span> đến ăn</span>
+                  </div>
+                  <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 truncate">
+                    SQLite Live: <strong data-kpi="sqlite-bookings-count">5</strong> đơn &bull; <strong data-kpi="active-vouchers-count">7</strong> voucher bật
+                  </div>
+                </div>
+                <a href="index.html?page=promo-landing" onclick="return navigateFromLink(event, 'promo-landing')" class="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-violet-600 shrink-0 transition" title="Mở Trang Đặt Bàn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+
+              <!-- Card 4: Doanh thu & ROAS -->
+              <div id="kpi-card-roi" class="p-4 rounded-xl bg-gray-50/80 dark:bg-gray-900/40 border border-gray-200/70 dark:border-gray-700/50 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                    <i class="fa-solid fa-sack-dollar text-green-600"></i>
+                    <span>Doanh Thu &amp; ROAS</span>
+                  </div>
+                  <div class="mt-1 flex items-baseline gap-2">
+                    <span data-kpi="total-revenue-short" class="text-2xl font-bold text-gray-800 dark:text-gray-100">187.2M</span>
+                    <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400"><span data-kpi="roas-value">15.6x</span> ROAS</span>
+                  </div>
+                  <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 truncate">Ngân sách 12.0M &bull; Tự động cộng đơn mới</div>
+                </div>
+                <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" class="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-violet-600 shrink-0 transition" title="Mở Bảng ROI">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- Active Page HTML Mount Target (Loaded from pages/*.html) -->
+          <div id="page-container" class="min-h-[55vh]"></div>
+
+          <!-- Prev / Next Page Flow Footer -->
+          <div id="page-flow-footer"></div>
+        </div>
+      </main>
+
+      <!-- SHARED FOOTER -->
+      <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700/60 py-4 px-4 sm:px-6 lg:px-8 text-xs text-gray-500 dark:text-gray-400">
+        <div class="max-w-[96rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <strong class="text-gray-700 dark:text-gray-200">Hệ Thống Marketing Nhà Hàng: Marketing Online &amp; Đo Lường Hiệu Quả</strong> &bull; Giao diện Mosaic Tailwind Dashboard.
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="javascript:void(0)" onclick="openGlossaryModal()" class="hover:text-violet-600 dark:hover:text-violet-400 font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-book-bookmark text-yellow-500"></i> Tra Cứu Thuật Ngữ (Glossary)
+            </a>
+            <a href="javascript:void(0)" onclick="openImpressumModal()" class="hover:text-gray-800 dark:hover:text-gray-200 font-medium">Impressum</a>
+            <a href="javascript:void(0)" onclick="openDatenschutzModal()" class="hover:text-gray-800 dark:hover:text-gray-200 font-medium">Datenschutzerklärung (DSGVO)</a>
+            <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" class="hover:text-gray-800 dark:hover:text-gray-200 font-medium">Báo Cáo Hiệu Quả</a>
+            <a href="javascript:void(0)" onclick="openVoucherAdminWithAuth()" class="hover:text-violet-600 dark:hover:text-violet-400 font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-lock text-yellow-500"></i> Quản Trị Voucher (Cần PIN)
+            </a>
+            <span class="text-gray-400">&copy; 2026 Hằng Huyền Bistro</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: CẤU HÌNH TỰ ĐỘNG ĐỒNG BỘ META & GOOGLE -->
+  <!-- ========================================== -->
+  <div id="modal-kpi-integrations" class="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 border-b border-gray-200 dark:border-gray-700/60 flex items-center justify-between bg-gray-50 dark:bg-gray-900/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-base">
+            <i class="fa-solid fa-plug"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-800 dark:text-gray-100 text-base">Kết Nối Tự Động Lấy Dữ Liệu Meta (Facebook) &amp; Google</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Giúp giao diện tự cập nhật KPI mà không cần mở Meta Business Suite hay Google Maps kiểm tra thủ công</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeIntegrationsModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs">
+        <form id="integrations-config-form" onsubmit="handleSaveIntegrations(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- META PANEL -->
+          <div class="p-4 rounded-xl border border-gray-200 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 font-bold text-sm text-gray-800 dark:text-gray-100">
+                <i class="fa-brands fa-meta text-sky-600"></i>
+                <span>Meta (Facebook Page &amp; Ads)</span>
+              </div>
+              <span id="meta-conn-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">Chưa gắn Token</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-sky-50 dark:bg-sky-900/20 border border-sky-200/70 dark:border-sky-800/50 text-[11px] text-gray-700 dark:text-gray-300 space-y-1 leading-relaxed">
+              <div class="font-semibold text-sky-800 dark:text-sky-300">Cần chuẩn bị gì từ Meta để tự cập nhật?</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li><strong>Page ID</strong> &amp; <strong>Page Access Token</strong> (từ Meta Developer / Business Manager).</li>
+                <li>Quyền (Permissions): <code>pages_read_engagement</code>, <code>read_insights</code>, <code>ads_read</code>.</li>
+                <li><strong>Webhook URL</strong> (đẩy tin tức thì khi có thay đổi trên FB): <code class="break-all">/api/webhooks/meta</code>.</li>
+              </ul>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Facebook Page ID</label>
+              <input type="text" id="cfg-meta-page-id" placeholder="VD: 102938475610293" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Ad Account ID (tùy chọn)</label>
+              <input type="text" id="cfg-meta-ad-id" placeholder="VD: act_123456789" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Page Access Token (để trống nếu giữ nguyên)</label>
+              <input type="password" id="cfg-meta-token" placeholder="EAA..." class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Webhook Verify Token</label>
+              <input type="text" id="cfg-meta-verify" value="hanghuyen_meta_verify" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs font-mono">
+            </div>
+          </div>
+
+          <!-- GOOGLE PANEL -->
+          <div class="p-4 rounded-xl border border-gray-200 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 font-bold text-sm text-gray-800 dark:text-gray-100">
+                <i class="fa-brands fa-google text-red-500"></i>
+                <span>Google Maps / Business Profile</span>
+              </div>
+              <span id="google-conn-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">Chưa gắn Token</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200/70 dark:border-yellow-800/50 text-[11px] text-gray-700 dark:text-gray-300 space-y-1 leading-relaxed">
+              <div class="font-semibold text-yellow-800 dark:text-yellow-300">Cần chuẩn bị gì từ Google để tự cập nhật?</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li><strong>Cách nhanh (Điểm sao &amp; Review mới):</strong> Google Cloud <code>Places API (New)</code> + <strong>Place ID</strong> + <strong>API Key</strong>.</li>
+                <li><strong>Cách đầy đủ (Hiệu suất &amp; Trả lời review):</strong> Xác minh Google Business Profile + <strong>OAuth 2.0 Token</strong> + <strong>Location ID</strong>.</li>
+                <li><strong>Real-time Webhook:</strong> Google Cloud Pub/Sub trỏ về <code>/api/webhooks/google</code>.</li>
+              </ul>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Google Place ID</label>
+              <input type="text" id="cfg-google-place-id" placeholder="VD: ChIJ..." class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Google Places API Key (để trống nếu giữ nguyên)</label>
+              <input type="password" id="cfg-google-api-key" placeholder="AIza..." class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">GBP Location ID (tùy chọn cho Business Profile API)</label>
+              <input type="text" id="cfg-google-location-id" placeholder="accounts/.../locations/..." class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 dark:text-gray-300 mb-1">Chu kỳ tự động làm mới trên giao diện</label>
+              <select id="cfg-autosync-interval" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs">
+                <option value="15">Mỗi 15 giây (Real-time Dashboard)</option>
+                <option value="30">Mỗi 30 giây</option>
+                <option value="60">Mỗi 60 giây</option>
+                <option value="0">Chỉ cập nhật khi có SSE / Bấm đồng bộ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-200 dark:border-gray-700/60">
+            <div class="text-[11px] text-gray-500 dark:text-gray-400">
+              <i class="fa-solid fa-shield-check text-green-600 mr-1"></i>
+              Token được lưu cục bộ trong SQLite (<code>kpi_integrations</code>) và luôn giữ nguyên dữ liệu nghiên cứu gốc.
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeIntegrationsModal()" class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700/40 transition">Đóng</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold shadow-xs transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình &amp; Đồng Bộ Ngay
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Sync Logs -->
+        <div class="border border-gray-200 dark:border-gray-700/60 rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700/60 font-semibold text-gray-700 dark:text-gray-200 flex items-center justify-between">
+            <span>Nhật Ký Đồng Bộ Gần Nhất</span>
+            <button type="button" onclick="syncAllKPIsNow(true)" class="text-violet-600 dark:text-violet-400 hover:underline font-medium">Chạy đồng bộ ngay</button>
+          </div>
+          <div id="integrations-sync-logs" class="divide-y divide-gray-100 dark:divide-gray-700/60 max-h-36 overflow-y-auto text-[11px]">
+            <div class="px-4 py-2.5 text-gray-400">Chưa có log đồng bộ.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: QUICK SEARCH / COMMAND PALETTE -->
+  <!-- ========================================== -->
+  <div id="modal-quick-search" class="fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-xs hidden flex items-start justify-center pt-20 p-4" onclick="if(event.target===this) closeQuickSearchModal()">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-lg w-full shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-3 border-b border-gray-200 dark:border-gray-700/60 flex items-center gap-2">
+        <i class="fa-solid fa-magnifying-glass text-gray-400 ml-1"></i>
+        <input type="text" id="quick-search-input" oninput="filterQuickSearch(this.value)" placeholder="Chuyển nhanh trang hoặc tìm chức năng..."
+               class="w-full bg-transparent text-sm text-gray-800 dark:text-gray-100 focus:outline-none">
+        <button type="button" onclick="closeQuickSearchModal()" class="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-500">ESC</button>
+      </div>
+      <div id="quick-search-results" class="p-2 max-h-80 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-700/60 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: DATENSCHUTZERKLÄRUNG (DSGVO / GDPR) -->
+  <!-- ========================================== -->
+  <div id="gdpr-privacy-modal" class="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 border-b border-gray-200 dark:border-gray-700/60 flex items-center justify-between bg-gray-50 dark:bg-gray-900/50">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-shield-halved text-green-600 text-lg"></i>
+          <div>
+            <h3 class="font-bold text-gray-800 dark:text-gray-100 text-base leading-tight">Datenschutzerklärung (DSGVO / GDPR)</h3>
+            <p class="text-[11px] text-gray-500 font-medium">Chính sách bảo mật dữ liệu cá nhân theo quy định Liên minh Châu Âu</p>
+          </div>
+        </div>
+        <button onclick="closePrivacyModal()" class="text-gray-400 hover:text-gray-600 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800/50 text-green-900 dark:text-green-300">
+          <strong>Tuân thủ đề cương F&amp;B Marketing &amp; DSGVO:</strong> Website phải hỏi ý kiến người dùng trước khi lưu cookie theo dõi và nêu rõ cách xử lý dữ liệu (Căn cứ pháp lý: Art. 6 Abs. 1 DSGVO).
+        </div>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">1. Đơn vị kiểm soát dữ liệu (Verantwortlicher / Data Controller)</h4>
+        <p>Doanh nghiệp: <strong>Nhà Hàng Hằng Huyền Bistro &amp; Grill Co., Ltd.</strong><br>
+        Địa chỉ: 128 Nguyễn Du, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh.<br>
+        Email Datenschutzbeauftragter (DPO): <span class="text-green-700 dark:text-green-400 font-mono">datenschutz@hanghuyenbistro.vn</span></p>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">2. Dữ liệu thu thập và Mục đích sử dụng</h4>
+        <p>Chúng tôi chỉ thu thập các trường thông tin tối thiểu cần thiết:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Họ và tên, Số điện thoại:</strong> Dùng để xác nhận đặt bàn ăn và gửi mã voucher giảm giá (Art. 6 Abs. 1 lit. b DSGVO).</li>
+          <li><strong>Mã theo dõi nguồn truy cập (UTM Parameters):</strong> Theo dõi xem khách đến từ Facebook Ads, Google Business Profile hay bài đăng tự nhiên để đo lường ROI ẩn danh.</li>
+        </ul>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">3. Quyền của chủ thể dữ liệu (Betroffenenrechte theo DSGVO)</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Auskunftsrecht (Art. 15 DSGVO):</strong> Quyền yêu cầu tra cứu thông tin cá nhân đang lưu trữ.</li>
+          <li><strong>Recht auf Berichtigung (Art. 16 DSGVO):</strong> Quyền chỉnh sửa thông tin đặt bàn nếu sai sót.</li>
+          <li><strong>Recht auf Vergessenwerden (Art. 17 DSGVO):</strong> Quyền được lãng quên / Yêu cầu xóa vĩnh viễn số điện thoại và thông tin đặt bàn bất cứ lúc nào.</li>
+          <li><strong>Widerrufsrecht:</strong> Quyền rút lại sự đồng ý cookies marketing.</li>
+        </ul>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">4. Thời hạn lưu trữ dữ liệu (Speicherdauer)</h4>
+        <p>Thông tin đặt bàn sẽ được tự động ẩn danh hóa (masking số điện thoại: 090***4567) sau 30 ngày kể từ ngày khách hoàn tất bữa ăn.</p>
+      </div>
+
+      <div class="p-4 border-t border-gray-200 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/50 flex justify-end">
+        <button onclick="closePrivacyModal()" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 text-white font-semibold rounded-lg text-xs">
+          Đã Hiểu &amp; Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: IMPRESSUM (THÔNG TIN PHÁP LÝ WEBSITE) -->
+  <!-- ========================================== -->
+  <div id="modal-impressum" class="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 border-b border-gray-200 dark:border-gray-700/60 flex items-center justify-between bg-gray-50 dark:bg-gray-900/50">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-scale-balanced text-sky-600 text-lg"></i>
+          <div>
+            <h3 class="font-bold text-gray-800 dark:text-gray-100 text-base leading-tight">Impressum (Thông Tin Pháp Lý Doanh Nghiệp)</h3>
+            <p class="text-[11px] text-gray-500 font-medium">Bắt buộc theo &sect; 5 TMG (Telemediengesetz) &amp; Luật Doanh Nghiệp</p>
+          </div>
+        </div>
+        <button onclick="closeImpressumModal()" class="text-gray-400 hover:text-gray-600 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="p-3 bg-sky-50 dark:bg-sky-900/20 rounded-lg border border-sky-200 dark:border-sky-800/50 text-sky-900 dark:text-sky-300">
+          <strong>Thuật ngữ Impressum (F&amp;B Marketing):</strong> Trang thông tin pháp lý bắt buộc của website theo luật Đức/EU, công khai minh bạch danh tính doanh nghiệp, người đại diện và giấy phép hoạt động.
+        </div>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">1. Thông tin doanh nghiệp (Angaben gemäß &sect; 5 TMG)</h4>
+        <p>
+          <strong>Hằng Huyền Bistro &amp; Grill Co., Ltd. (Chi nhánh Ẩm Thực Trung Tâm)</strong><br>
+          128 Nguyễn Du, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh, Việt Nam.<br>
+          Nguyên mẫu nghiên cứu: Chuỗi ẩm thực nướng &amp; lẩu cao cấp (ẩn danh hóa).
+        </p>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">2. Người đại diện theo pháp luật (Vertreten durch)</h4>
+        <p>Ông: <strong>Trần Đức Minh</strong> - Giám Đốc Điều Hành (Geschäftsführer / General Manager)</p>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">3. Thông tin liên hệ (Kontakt)</h4>
+        <p>
+          Điện thoại: <strong>028 3822 9999</strong><br>
+          Email: <span class="font-mono text-green-700 dark:text-green-400">impressum@hanghuyenbistro.vn</span><br>
+          Website: <span class="font-mono">https://hanghuyenbistro.vn</span>
+        </p>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">4. Giấy phép kinh doanh &amp; Mã số thuế (Registereintrag &amp; USt-IdNr)</h4>
+        <p>
+          Mã số doanh nghiệp (Handelsregister): <strong>HRB 94821 - Sở Kế hoạch &amp; Đầu tư TP.HCM</strong><br>
+          Mã số thuế (Umsatzsteuer-Identifikationsnummer): <strong>MST 0314892019</strong>
+        </p>
+
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-sm">5. Miễn trừ trách nhiệm (Haftungsausschluss / Disclaimer)</h4>
+        <p>Nội dung website được biên soạn với sự cẩn trọng tối đa. Các số liệu đánh giá Google Maps và bài viết Facebook phục vụ mục đích nghiên cứu học thuật hệ thống marketing nhà hàng.</p>
+      </div>
+
+      <div class="p-4 border-t border-gray-200 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/50 flex justify-end">
+        <button onclick="closeImpressumModal()" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 text-white font-semibold rounded-lg text-xs">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: BẢNG GIẢI THÍCH THUẬT NGỮ (GLOSSARY) -->
+  <!-- ========================================== -->
+  <div id="modal-glossary" class="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 border-b border-gray-200 dark:border-gray-700/60 flex items-center justify-between bg-gray-50 dark:bg-gray-900/50">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-book-bookmark text-yellow-500 text-lg"></i>
+          <div>
+            <h3 class="font-bold text-gray-800 dark:text-gray-100 text-base leading-tight">Giải Thích Thuật Ngữ Chuyên Môn (Chuyên Ngành F&amp;B)</h3>
+            <p class="text-[11px] text-gray-500 font-medium">Bảng tra cứu chuẩn tiếng Đức, tiếng Anh và tiếng Việt trong đề cương đồ án</p>
+          </div>
+        </div>
+        <button onclick="closeGlossaryModal()" class="text-gray-400 hover:text-gray-600 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-600 dark:text-gray-300">
+        <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700/60">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 uppercase text-[11px] border-b border-gray-200 dark:border-gray-700/60">
+              <tr>
+                <th class="p-3 font-semibold">Thuật ngữ</th>
+                <th class="p-3 font-semibold">Nghĩa tiếng Việt / Tên gốc</th>
+                <th class="p-3 font-semibold">Giải thích chi tiết</th>
+                <th class="p-3 text-center font-semibold">Đề tài</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/60 bg-white dark:bg-gray-800">
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-green-700 dark:text-green-400 font-mono">DSGVO / GDPR</td>
+                <td class="p-3 font-semibold">Quy định bảo vệ dữ liệu cá nhân của EU</td>
+                <td class="p-3">Website phải hỏi ý kiến người dùng trước khi lưu cookie theo dõi và nêu rõ cách xử lý dữ liệu.</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-sky-700 dark:text-sky-400 font-mono">Impressum</td>
+                <td class="p-3 font-semibold">Trang thông tin pháp lý của website</td>
+                <td class="p-3">Bắt buộc với website ở Đức: tên công ty, địa chỉ, người đại diện, thông tin liên hệ.</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-green-700 dark:text-green-400 font-mono">Datenschutzerklärung</td>
+                <td class="p-3 font-semibold">Chính sách bảo mật dữ liệu</td>
+                <td class="p-3">Trang giải thích website thu thập dữ liệu gì và dùng vào việc gì.</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-red-600 dark:text-red-400 font-mono">Google Business Profile</td>
+                <td class="p-3 font-semibold">Trang doanh nghiệp trên Google Maps</td>
+                <td class="p-3">Nơi hiển thị giờ mở cửa, ảnh, đánh giá của khách khi tìm nhà hàng trên Google.</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-violet-600 dark:text-violet-400 font-mono">UTM</td>
+                <td class="p-3 font-semibold">Mã theo dõi nguồn truy cập</td>
+                <td class="p-3">Đoạn gắn thêm vào đường link để biết khách đến từ kênh nào (Facebook Ads, organic, Maps...).</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-yellow-700 dark:text-yellow-400 font-mono">Mittagstisch</td>
+                <td class="p-3 font-semibold">Thực đơn trưa</td>
+                <td class="p-3">Suất ăn trưa giá cố định, phổ biến ở nhà hàng Đức (11:30 - 14:00).</td>
+                <td class="p-3 text-center"><span class="bg-green-500/15 text-green-700 dark:text-green-400 font-semibold px-2 py-0.5 rounded-full text-[10px]">Áp Dụng</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-gray-800 dark:text-gray-200 font-mono">MVP</td>
+                <td class="p-3 font-semibold">Minimum Viable Product (Phiên bản tối thiểu)</td>
+                <td class="p-3">Phiên bản nhỏ nhất nhưng chạy được và giải quyết đúng vấn đề chính.</td>
+                <td class="p-3 text-center"><span class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-2 py-0.5 rounded-full text-[10px]">Tất cả</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-gray-800 dark:text-gray-200 font-mono">SRS</td>
+                <td class="p-3 font-semibold">Software Requirements Specification (Tài liệu đặc tả yêu cầu)</td>
+                <td class="p-3">Tài liệu mô tả phần mềm phải làm gì, cho ai, theo quy tắc nào.</td>
+                <td class="p-3 text-center"><span class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-2 py-0.5 rounded-full text-[10px]">Tất cả</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-gray-800 dark:text-gray-200 font-mono">User story</td>
+                <td class="p-3 font-semibold">Yêu cầu theo góc nhìn người dùng</td>
+                <td class="p-3">Mẫu viết: «Là [ai], tôi muốn [làm gì], để [đạt mục đích gì]».</td>
+                <td class="p-3 text-center"><span class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-2 py-0.5 rounded-full text-[10px]">Tất cả</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                <td class="p-3 font-bold text-gray-800 dark:text-gray-200 font-mono">Mock data</td>
+                <td class="p-3 font-semibold">Dữ liệu giả lập</td>
+                <td class="p-3">Dữ liệu tự tạo theo đúng định dạng thật nhưng không phải dữ liệu thật của công ty.</td>
+                <td class="p-3 text-center"><span class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-2 py-0.5 rounded-full text-[10px]">Tất cả</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-gray-200 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/50 flex justify-end">
+        <button onclick="closeGlossaryModal()" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 text-white font-semibold rounded-lg text-xs">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: BẢNG ĐIỀU KHIỂN QUẢN TRỊ KHO VOUCHER -->
+  <!-- ========================================== -->
+  <div id="modal-admin-voucher" class="fixed inset-0 z-50 bg-gray-900/75 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-gray-200 dark:border-gray-700/60 bg-gray-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-violet-500 text-white flex items-center justify-center text-lg shadow-xs">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-white text-base sm:text-lg leading-tight">
+                Quản Trị Kho Voucher Lễ Hội (Admin Panel)
+              </h3>
+              <span class="bg-violet-500/20 text-violet-300 border border-violet-400/30 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full">
+                SQLite Realtime
+              </span>
+            </div>
+            <p class="text-xs text-gray-300 mt-0.5">
+              Chủ quán trực tiếp Thêm mới, Chỉnh sửa, Bật/Tắt và Xóa mã khuyến mãi mà không cần gõ lệnh SQL
+            </p>
+          </div>
+        </div>
+        <button onclick="closeVoucherAdminModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center transition">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-4 sm:px-6 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-700/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5 bg-white dark:bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700/60 shadow-xs">
+            <span class="text-gray-500 font-medium">Tổng voucher:</span>
+            <span id="admin-stat-total" class="font-bold text-gray-800 dark:text-gray-100">7</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white dark:bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700/60 shadow-xs">
+            <span class="text-gray-500 font-medium">Đang Bật:</span>
+            <span id="admin-stat-active" class="font-bold text-green-600 dark:text-green-400">7</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white dark:bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700/60 shadow-xs">
+            <span class="text-gray-500 font-medium">Đã Tắt:</span>
+            <span id="admin-stat-inactive" class="font-bold text-red-500">0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="refreshAdminVouchers()" class="px-3 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-700/60 shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-arrows-rotate text-gray-500"></i> Làm Mới Dữ Liệu
+          </button>
+          <button onclick="openVoucherFormModal('create')" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-plus"></i> Thêm Voucher Mới
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700/60">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 uppercase font-semibold text-[11px] border-b border-gray-200 dark:border-gray-700/60">
+              <tr>
+                <th class="p-3.5">Mã Voucher &amp; Nhóm</th>
+                <th class="p-3.5">Chiến Dịch &amp; Mức Giảm</th>
+                <th class="p-3.5">Điều Kiện Áp Dụng</th>
+                <th class="p-3.5 text-center">Tiến Độ / Suất</th>
+                <th class="p-3.5 text-center">Hạn Dùng</th>
+                <th class="p-3.5 text-center">Trạng Thái</th>
+                <th class="p-3.5 text-center">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-vch-table-body" class="divide-y divide-gray-100 dark:divide-gray-700/60 font-medium"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-gray-200 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-sky-500"></i>
+          <span>Mọi thay đổi Bật/Tắt, Thêm, Sửa, Xóa đều tự động đồng bộ tức thì vào bảng <code>festival_vouchers</code> trong file <code>restaurant.sqlite</code>.</span>
+        </div>
+        <button onclick="closeVoucherAdminModal()" class="px-5 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 text-white font-semibold rounded-lg text-xs shrink-0 transition">
+          Đóng Quản Trị
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 5: FORM THÊM MỚI / SỬA VOUCHER -->
+  <!-- ========================================== -->
+  <div id="modal-voucher-form" class="fixed inset-0 z-50 bg-gray-950/80 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-lg w-full shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden">
+      <div class="p-5 border-b border-gray-200 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/50 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <div>
+            <h4 id="voucher-form-title" class="font-bold text-gray-800 dark:text-gray-100 text-base">Thêm Voucher Mới</h4>
+            <p class="text-[11px] text-gray-500">Lưu thông tin trực tiếp vào Cơ sở Dữ liệu SQL</p>
+          </div>
+        </div>
+        <button onclick="closeVoucherFormModal()" class="w-7 h-7 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 flex items-center justify-center text-lg font-bold">
+          &times;
+        </button>
+      </div>
+
+      <form id="voucher-editor-form" onsubmit="handleSaveVoucher(event)" class="p-5 sm:p-6 space-y-4 text-xs">
+        <input type="hidden" id="vch-form-mode" value="create">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Mã Voucher (Code) *</label>
+            <input type="text" id="vch-form-code" required placeholder="VD: VALENTINE2027" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-mono font-bold uppercase focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+            <span class="text-[10px] text-gray-400">Viết liền, không dấu (VD: TET2027)</span>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Tên Chiến Dịch *</label>
+            <input type="text" id="vch-form-campaign" required placeholder="VD: Mùa Yêu Valentine" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-semibold focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Mức Giảm / Quà Tặng *</label>
+          <input type="text" id="vch-form-discount" required placeholder="VD: Giảm 20% Set Couple &amp; Tặng Hoa" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-semibold focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Điều Kiện Áp Dụng *</label>
+          <input type="text" id="vch-form-condition" required placeholder="VD: Bàn 2 người đặt tối 14/02, tặng tráng miệng" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Phân Loại Sự Kiện *</label>
+            <select id="vch-form-category" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-medium focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+              <option value="sale_days">⚡ 11/11 &amp; 12/12 (Siêu Sale)</option>
+              <option value="christmas">🎄 Noel &amp; Đón Năm Mới</option>
+              <option value="tet">🧧 Tết &amp; Tất Niên Đoàn Viên</option>
+              <option value="daily">🍱 Trưa &amp; Tri Ân Khách Hàng</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Hạn Sử Dụng *</label>
+            <input type="date" id="vch-form-expiry" required class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-mono font-medium focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Số Suất Còn *</label>
+            <input type="number" id="vch-form-slots" required min="0" value="50" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-mono font-bold focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">% Đã Nhận</label>
+            <input type="number" id="vch-form-percent" min="0" max="100" value="15" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-mono focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Trạng Thái</label>
+            <select id="vch-form-status" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 font-semibold focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+              <option value="1">🟢 Bật (Active)</option>
+              <option value="0">⚪ Tắt (Inactive)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-gray-200 dark:border-gray-700/60 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeVoucherFormModal()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-lg transition">
+            Hủy Bỏ
+          </button>
+          <button type="submit" class="px-5 py-2 bg-violet-600 hover:bg-violet-700 text-white font-semibold rounded-lg shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-floppy-disk"></i> Lưu Vào Database SQL
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 6: XÁC THỰC MÃ PIN QUẢN TRỊ VIÊN -->
+  <!-- ========================================== -->
+  <div id="modal-admin-pin" class="fixed inset-0 z-50 bg-gray-950/80 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl max-w-sm w-full shadow-2xl border border-gray-200 dark:border-gray-700/60 overflow-hidden text-center p-6 space-y-4">
+      <div class="w-14 h-14 rounded-xl bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 mx-auto flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-800 dark:text-gray-100 text-base">Xác Thực Quản Trị Viên</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+          Khu vực phân quyền bảo mật dành riêng cho <strong>Chủ Quán &amp; Quản Lý</strong>. Khách hàng thông thường không được phép chỉnh sửa dữ liệu CSDL.
+        </p>
+      </div>
+
+      <form id="admin-pin-form" onsubmit="handleVerifyPin(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Mã PIN Quản Lý (Mặc định: 1234)</label>
+          <input type="password" id="admin-pin-input" maxlength="8" required placeholder="••••" autofocus
+            class="w-full text-center text-xl font-mono tracking-widest px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 focus:border-violet-500 focus:outline-none bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          <div id="admin-pin-error" class="hidden text-xs text-red-600 font-semibold mt-1.5 flex items-center justify-center gap-1">
+            <i class="fa-solid fa-triangle-exclamation"></i> Mã PIN không đúng! Vui lòng thử lại.
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="closeAdminPinModal()" class="w-1/2 py-2.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-lg text-xs transition">
+            Hủy Bỏ
+          </button>
+          <button type="submit" class="w-1/2 py-2.5 bg-gray-900 hover:bg-gray-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white font-semibold rounded-lg text-xs shadow-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-key"></i> Xác Nhận
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- BANNER: GDPR / DSGVO COOKIE CONSENT -->
+  <!-- ========================================== -->
+  <div id="gdpr-cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-gray-900/95 backdrop-blur-md text-white p-5 rounded-xl shadow-2xl border border-gray-700 space-y-3">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-lg bg-yellow-500/20 text-yellow-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-cookie-bite"></i>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-white">Chúng Tôi Tôn Trọng Quyền Riêng Tư (DSGVO / GDPR)</h4>
+        <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+          Trang web sử dụng cookies để đo lường hiệu quả chiến dịch marketing (mã UTM) và cải thiện trải nghiệm đặt bàn theo quy định bảo vệ dữ liệu cá nhân của EU (DSGVO / GDPR).
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between pt-2 border-t border-gray-800 text-xs">
+      <div class="flex gap-2 text-[11px]">
+        <button onclick="openDatenschutzModal()" class="text-green-400 hover:underline font-medium">Datenschutz</button>
+        <span class="text-gray-600">|</span>
+        <button onclick="openImpressumModal()" class="text-sky-400 hover:underline font-medium">Impressum</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="acceptCookies('necessary')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition">Chỉ cần thiết</button>
+        <button onclick="acceptCookies('all')" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold transition shadow-xs">Đồng ý tất cả</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Shared Modules & Central Script -->
+  <script src="js/data.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "hang-huyen-bistro-marketing-system",
+  "version": "1.0.0",
+  "description": "Hệ thống Đo lường & Quản trị Marketing Online F&B - Nhà hàng Hằng Huyền Bistro & Grill",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "fnb-marketing",
+    "restaurant-analytics",
+    "google-maps-sentiment",
+    "shopee-voucher",
+    "roi-dashboard",
+    "sqlite",
+    "rest-api"
+  ],
+  "author": "Hằng Huyền Bistro & Grill",
+  "license": "ISC"
+}

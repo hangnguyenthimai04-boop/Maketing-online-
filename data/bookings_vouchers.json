@@ -1,0 +1,170 @@
+{
+  "funnel_summary": {
+    "campaign_period": "15/10/2026 - 15/11/2026 (1 tháng)",
+    "total_impressions": 210800,
+    "total_clicks": 1935,
+    "click_through_rate": "0.92%",
+    "landing_page_visitors": 1820,
+    "voucher_claims": 520,
+    "claim_rate": "28.57%",
+    "tables_booked": 316,
+    "booking_rate": "17.36%",
+    "vouchers_redeemed_in_store": 248,
+    "redemption_rate": "78.48%",
+    "total_spend_marketing_vnd": 12000000,
+    "total_revenue_from_campaign_vnd": 187200000,
+    "average_order_value_vnd": 755000,
+    "return_on_ad_spend_roas": "15.6x",
+    "cost_per_acquisition_cpa_vnd": 37975
+  },
+  "utm_channel_performance": [
+    {
+      "source": "fb_marketing_ads",
+      "channel_name": "Facebook Ads (Quảng cáo trả phí)",
+      "ad_spend": 8000000,
+      "reach": 124000,
+      "clicks": 1180,
+      "vouchers_claimed": 310,
+      "bookings": 188,
+      "redeemed": 152,
+      "revenue_vnd": 115500000,
+      "conversion_rate": "15.9%",
+      "cost_per_booking_vnd": 42553
+    },
+    {
+      "source": "fb_marketing_organic",
+      "channel_name": "Facebook Organic (Minigame & KOC)",
+      "ad_spend": 4000000,
+      "reach": 64000,
+      "clicks": 660,
+      "vouchers_claimed": 185,
+      "bookings": 112,
+      "redeemed": 88,
+      "revenue_vnd": 66800000,
+      "conversion_rate": "17.0%",
+      "cost_per_booking_vnd": 35714
+    },
+    {
+      "source": "fb_restaurant_organic",
+      "channel_name": "Nhà hàng tự đăng (10 bài/tuần)",
+      "ad_spend": 0,
+      "reach": 12800,
+      "clicks": 95,
+      "vouchers_claimed": 25,
+      "bookings": 16,
+      "redeemed": 8,
+      "revenue_vnd": 4900000,
+      "conversion_rate": "16.8%",
+      "cost_per_booking_vnd": 0
+    }
+  ],
+  "sample_customer_bookings": [
+    {
+      "booking_id": "BK-8021",
+      "customer_name": "Trần Thị Mai Phương",
+      "phone_masked": "090***4567",
+      "guests": 4,
+      "booking_time": "2026-11-12 18:30",
+      "voucher_code": "GIANGSINH20",
+      "utm_source": "fb_marketing_ads",
+      "status": "COMPLETED (Đã dùng bữa & thanh toán)",
+      "bill_amount_vnd": 1450000,
+      "discount_amount_vnd": 290000,
+      "feedback_given": "Hài lòng, lẩu rất ngon"
+    },
+    {
+      "booking_id": "BK-8022",
+      "customer_name": "Lê Văn Hùng",
+      "phone_masked": "098***1289",
+      "guests": 6,
+      "booking_time": "2026-11-12 19:15",
+      "voucher_code": "EARLYBIRD_W3",
+      "utm_source": "fb_marketing_ads",
+      "status": "COMPLETED (Đã dùng bữa & thanh toán)",
+      "bill_amount_vnd": 2380000,
+      "discount_amount_vnd": 476000,
+      "feedback_given": "Phục vụ nhanh nhẹn"
+    },
+    {
+      "booking_id": "BK-8023",
+      "customer_name": "Nguyễn Hoàng Nam",
+      "phone_masked": "091***7721",
+      "guests": 2,
+      "booking_time": "2026-11-11 12:00",
+      "voucher_code": "TRUAVUIVE",
+      "utm_source": "fb_marketing_organic",
+      "status": "COMPLETED (Đã dùng bữa & thanh toán)",
+      "bill_amount_vnd": 680000,
+      "discount_amount_vnd": 100000,
+      "feedback_given": "Set trưa đầy đặn"
+    },
+    {
+      "booking_id": "BK-8024",
+      "customer_name": "Vũ Thu Trang",
+      "phone_masked": "093***9910",
+      "guests": 8,
+      "booking_time": "2026-11-10 19:00",
+      "voucher_code": "VIPBISTRO",
+      "utm_source": "fb_marketing_ads",
+      "status": "COMPLETED (Đã dùng bữa & thanh toán)",
+      "bill_amount_vnd": 4200000,
+      "discount_amount_vnd": 840000,
+      "feedback_given": "Phòng VIP riêng tư, ấm cúng"
+    },
+    {
+      "booking_id": "BK-8025",
+      "customer_name": "Đặng Quốc Anh",
+      "phone_masked": "097***3422",
+      "guests": 3,
+      "booking_time": "2026-11-09 20:00",
+      "voucher_code": "GIANGSINH20",
+      "utm_source": "fb_restaurant_organic",
+      "status": "NO_SHOW (Khách hủy do bận)",
+      "bill_amount_vnd": 0,
+      "discount_amount_vnd": 0,
+      "feedback_given": "Đã gọi báo hủy"
+    }
+  ],
+  "festival_mega_vouchers": [
+    {
+      "code": "SALE1111",
+      "campaign": "Siêu Sale Ngày Đôi 11/11",
+      "discount_type": "Giảm 50% món nướng bò Wagyu",
+      "claimed": 140,
+      "redeemed": 128,
+      "redemption_rate": "91.4%"
+    },
+    {
+      "code": "FLASH1212",
+      "campaign": "Đại Tiệc Siêu Sale 12/12",
+      "discount_type": "Giảm 120K cho hóa đơn từ 600K",
+      "claimed": 120,
+      "redeemed": 94,
+      "redemption_rate": "78.3%"
+    },
+    {
+      "code": "GIANGSINH25",
+      "campaign": "Mùa Giáng Sinh Ấm Áp",
+      "discount_type": "Giảm 25% + Tặng 1 chai vang đỏ & bánh khúc cây",
+      "claimed": 165,
+      "redeemed": 142,
+      "redemption_rate": "86.1%"
+    },
+    {
+      "code": "COUNTDOWN2027",
+      "campaign": "Đón Năm Mới Gala Countdown",
+      "discount_type": "Giảm 300K + Tặng Welcome Drink",
+      "claimed": 95,
+      "redeemed": 61,
+      "redemption_rate": "64.2%"
+    },
+    {
+      "code": "TETDOANVIEN",
+      "campaign": "Tất Niên & Tết Đoàn Viên",
+      "discount_type": "Lì xì 500K cho bàn tiệc từ 8 người",
+      "claimed": 80,
+      "redeemed": 44,
+      "redemption_rate": "55.0%"
+    }
+  ]
+}

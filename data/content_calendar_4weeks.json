@@ -1,0 +1,129 @@
+{
+  "campaign_meta": {
+    "campaign_name": "Ấm Nồng Mùa Lễ Hội & Thực Đơn Mùa Đông (Winter Gourmet Festival)",
+    "duration": "4 tuần (Từ 15/11 đến 15/12)",
+    "objective": "Tăng 35% lượt đặt bàn tiệc cuối năm, đẩy mạnh thử món mới (Lẩu Nấm & Wagyu nướng), tăng độ nhận diện thương hiệu trên kênh Google Maps & Facebook",
+    "target_audience": "Nhóm bạn trẻ, dân văn phòng Quận 1/Quận 3, gia đình họp mặt cuối tuần (Độ tuổi 22 - 45)",
+    "core_offer": "Voucher Giảm 20% khi đặt trước qua Landing Page + Tặng món tráng miệng Signature"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "stage": "AWARENESS (Giai đoạn Nhận thức)",
+      "goal": "Giới thiệu concept Thực đơn Mùa Đông, khơi gợi cảm xúc thèm ăn và tạo ấn tượng thị giác",
+      "activities": [
+        {
+          "day": "Thứ 2",
+          "channel": "Facebook & Instagram",
+          "type": "Video Reel 45s",
+          "title": "Teaser: Khám phá hương vị lẩu nấm nấu từ thảo mộc thiên nhiên",
+          "assigned_to": "Marketing Team",
+          "kpi": "20.000 Views, 1.000 Engagements",
+          "cta": "Xem chi tiết menu tại website"
+        },
+        {
+          "day": "Thứ 4",
+          "channel": "Google Business Profile",
+          "type": "Cập nhật bài đăng & Hình ảnh",
+          "title": "Cập nhật album hình ảnh thực đơn mới chuẩn HD + Giờ phục vụ",
+          "assigned_to": "Marketing Team",
+          "kpi": "5.000 Lượt xem trên Google Maps",
+          "cta": "Chỉ đường đến nhà hàng"
+        },
+        {
+          "day": "Thứ 6",
+          "channel": "Facebook Ad",
+          "type": "Carousels Photo",
+          "title": "Top 4 món nướng không thể bỏ qua tại Hằng Huyền mùa lễ hội này",
+          "assigned_to": "Marketing Team (Chạy Ads 1.5 triệu)",
+          "kpi": "15.000 Reach, 150 Clicks",
+          "cta": "Đặt bàn sớm nhận ưu đãi"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "stage": "INTEREST (Giai đoạn Thích thú)",
+      "goal": "Tạo tương tác hai chiều, giải quyết thắc mắc về giá cả, chất lượng nguyên liệu và dịch vụ",
+      "activities": [
+        {
+          "day": "Thứ 3",
+          "channel": "Facebook Fanpage",
+          "type": "Minigame Tương tác",
+          "title": "Mini-game: Ghép đúng cặp lẩu - Rinh ngay voucher 300K",
+          "assigned_to": "Marketing Team",
+          "kpi": "400 Comments, 150 Shares, 200 lượt lưu mã",
+          "cta": "Bấm vào link nhận mã voucher gửi về Zalo/SMS"
+        },
+        {
+          "day": "Thứ 5",
+          "channel": "TikTok & Facebook Reels",
+          "type": "Food Reviewer KOC (100k - 300k followers)",
+          "title": "Review chân thực: Đi ăn lẩu nướng Hằng Huyền Bistro cùng hội bạn thân",
+          "assigned_to": "Marketing Team hợp tác Creator",
+          "kpi": "60.000 Views, 200 lượt nhấp bio",
+          "cta": "Link đặt bàn có mã giảm độc quyền"
+        },
+        {
+          "day": "Chủ nhật",
+          "channel": "Google Review Response",
+          "type": "Chăm sóc khách hàng",
+          "title": "Phản hồi 100% đánh giá của khách trên Google Maps trong tuần",
+          "assigned_to": "Nhà hàng & Marketing phối hợp",
+          "kpi": "Tỉ lệ phản hồi 100%, khắc phục các ca chờ lâu",
+          "cta": "Tặng voucher tạ lỗi cho khách chấm 1-2 sao"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "stage": "DESIRE (Giai đoạn Khao khát)",
+      "goal": "Tạo tâm lý gấp rút, tận dụng bằng chứng xã hội (Social Proof: khách đông, review 5 sao)",
+      "activities": [
+        {
+          "day": "Thứ 2",
+          "channel": "Facebook Post",
+          "type": "Social Proof Album",
+          "title": "Hơn 500 khách hàng đã trải nghiệm Set Lẩu Mới - Xem họ nói gì?",
+          "assigned_to": "Marketing Team",
+          "kpi": "12.000 Reach, 300 Likes, 50 lượt đặt bàn",
+          "cta": "Giữ bàn ngay trước khi hết chỗ cuối tuần"
+        },
+        {
+          "day": "Thứ 5",
+          "channel": "Facebook Ads & Story",
+          "type": "Early Bird Promo",
+          "title": "ĐẶT TIỆC CÔNG TY & HỘI NHÓM: Giảm 20% + Miễn phí phòng riêng VIP",
+          "assigned_to": "Marketing Team (Chạy Ads 2.5 triệu)",
+          "kpi": "80 lượt đăng ký form đặt bàn",
+          "cta": "Điền form nhận tư vấn menu tiệc"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "stage": "ACTION (Giai đoạn Hành động & Chốt đơn)",
+      "goal": "Tối đa hóa công suất bàn vào dịp cao điểm Lễ Hội, thu thập review tốt sau khi dùng bữa",
+      "activities": [
+        {
+          "day": "Thứ 4",
+          "channel": "Landing Page & Ads",
+          "type": "Flash Sale Giờ Vàng",
+          "title": "Chỉ còn 30 suất Voucher Giáng Sinh - Hạn cuối đặt chỗ hôm nay",
+          "assigned_to": "Marketing Team (Ngân sách 2 triệu)",
+          "kpi": "100 bàn đặt thành công, full 100% công suất cuối tuần",
+          "cta": "Nhận mã ngay"
+        },
+        {
+          "day": "Thứ 7 & CN",
+          "channel": "In-store QR Code",
+          "type": "Chiến dịch tại bàn",
+          "title": "Quét mã QR tại bàn để đánh giá Google Maps nhận ngay món tráng miệng miễn phí",
+          "assigned_to": "Bộ phận Phục vụ & Vận hành",
+          "kpi": "Thu thập 45 review 5 sao mới trên Google Maps",
+          "cta": "Quét mã QR trên hóa đơn"
+        }
+      ]
+    }
+  ]
+}

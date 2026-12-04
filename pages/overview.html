@@ -1,0 +1,294 @@
+<!-- TRANG 1: TỔNG QUAN & BÁO CÁO HIỆN TRẠNG (Mosaic Tailwind Style) -->
+<section class="space-y-6">
+
+  <!-- Mosaic Page Header -->
+  <div class="sm:flex sm:justify-between sm:items-center gap-4">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100">
+        Tổng Quan Hiện Trạng &amp; Hiệu Quả Đa Kênh
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        Case Study: <strong class="text-gray-700 dark:text-gray-200">Nhà Hàng Hằng Huyền Bistro &amp; Grill</strong> (Bến Thành, Q.1) &bull; Dữ liệu liên kết khép kín từ Google Maps, Meta Facebook đến SQLite ROI.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0 shrink-0">
+      <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')"
+         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition">
+        <i class="fa-solid fa-chart-line"></i> Bắt Đầu Bước 2: Audit Google Maps
+      </a>
+      <a href="index.html?page=promo-landing&utm_source=fb_marketing_ads&voucher=GIANGSINH25"
+         onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'fb_marketing_ads', voucher: 'GIANGSINH25' })"
+         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700/60 text-xs font-semibold shadow-xs transition">
+        <i class="fa-solid fa-gift text-violet-500"></i> Thử Luồng Đặt Bàn (UTM)
+      </a>
+    </div>
+  </div>
+
+  <!-- 4 Balanced Mosaic Metric Cards (Deep-Links) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')"
+       class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs hover:border-violet-300 dark:hover:border-violet-500/50 transition flex items-start justify-between gap-3 group">
+      <div>
+        <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Đánh Giá Google Maps</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="ov-rating" data-kpi="google-rating" class="text-3xl font-bold text-gray-800 dark:text-gray-100">4.25</span>
+          <span class="text-xs font-semibold text-yellow-500 flex items-center gap-0.5">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </span>
+        </div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-2 flex items-center gap-1.5">
+          <span>Dựa trên <strong data-kpi="google-reviews" class="text-gray-700 dark:text-gray-200">128 đánh giá</strong></span>
+          <span class="text-violet-600 dark:text-violet-400 font-semibold group-hover:translate-x-0.5 transition">&rarr;</span>
+        </div>
+      </div>
+      <div class="w-10 h-10 rounded-lg bg-yellow-500/15 text-yellow-600 dark:text-yellow-400 flex items-center justify-center text-base shrink-0">
+        <i class="fa-solid fa-star"></i>
+      </div>
+    </a>
+
+    <a href="index.html?page=google-maps&topic=food" onclick="return navigateFromLink(event, 'google-maps', { topic: 'food' })"
+       class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs hover:border-green-400 transition flex items-start justify-between gap-3 group">
+      <div>
+        <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Chất Lượng Món Ăn</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-gray-800 dark:text-gray-100">68.8%</span>
+          <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400">Tích cực</span>
+        </div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-2 flex items-center gap-1.5">
+          <span>Lọc review Món ăn</span>
+          <span class="text-green-600 dark:text-green-400 font-semibold group-hover:translate-x-0.5 transition">&rarr;</span>
+        </div>
+      </div>
+      <div class="w-10 h-10 rounded-lg bg-green-500/15 text-green-600 dark:text-green-400 flex items-center justify-center text-base shrink-0">
+        <i class="fa-solid fa-bowl-food"></i>
+      </div>
+    </a>
+
+    <a href="index.html?page=google-maps&topic=service" onclick="return navigateFromLink(event, 'google-maps', { topic: 'service' })"
+       class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs hover:border-sky-400 transition flex items-start justify-between gap-3 group">
+      <div>
+        <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Thái Độ Phục Vụ</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-gray-800 dark:text-gray-100">64.1%</span>
+          <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-400">Ổn định</span>
+        </div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-2 flex items-center gap-1.5">
+          <span>Lọc review Phục vụ</span>
+          <span class="text-sky-600 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition">&rarr;</span>
+        </div>
+      </div>
+      <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-base shrink-0">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+      </div>
+    </a>
+
+    <a href="index.html?page=google-maps&topic=wait_time" onclick="return navigateFromLink(event, 'google-maps', { topic: 'wait_time' })"
+       class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-red-200 dark:border-red-900/50 shadow-xs hover:border-red-400 transition flex items-start justify-between gap-3 group">
+      <div>
+        <div class="text-xs font-semibold text-red-500 uppercase tracking-wider">Thời Gian Chờ Đợi</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-3xl font-bold text-red-600 dark:text-red-400">40.6%</span>
+          <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-red-500/15 text-red-700 dark:text-red-400">Chê</span>
+        </div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-2 flex items-center gap-1.5">
+          <span><strong class="text-red-600 dark:text-red-400">Điểm nghẽn:</strong> Chờ 20-40p</span>
+          <span class="text-red-600 dark:text-red-400 font-semibold group-hover:translate-x-0.5 transition">&rarr;</span>
+        </div>
+      </div>
+      <div class="w-10 h-10 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center text-base shrink-0">
+        <i class="fa-solid fa-hourglass-half"></i>
+      </div>
+    </a>
+  </div>
+
+  <!-- Featured Case Study Showcase Card -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs p-5 sm:p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">
+          <i class="fa-solid fa-circle-check"></i> Đồ Án Môn Học: Báo Cáo Hiện Trạng Đa Kênh F&amp;B
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100 leading-snug">
+          Đánh Giá Hiện Trạng &amp; Đo Lường Hiệu Quả Kênh Online Nhà Hàng Hằng Huyền Bistro &amp; Grill
+        </h2>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+          Khảo sát dữ liệu thực tế từ chi nhánh Bến Thành, Q.1. Theo dõi luồng liên kết khép kín từ kiểm toán Google Maps, phân tích Fanpage &amp; chiến dịch Ads Meta gắn UTM, đến Landing Page săn Voucher và bảng đo lường doanh thu ROI tự động cập nhật.
+        </p>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700/60 aspect-[4/3] shadow-xs">
+          <img src="images/lau-nam-wagyu.jpg" alt="Set Lẩu Nấm & Bò Wagyu" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700/60 aspect-[4/3] shadow-xs">
+          <img src="images/khong-gian-bistro.jpg" alt="Không gian Hằng Huyền Bistro" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- End-to-End Business Flow Diagram (6 Balanced Cards) -->
+  <div class="bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gray-100 dark:border-gray-700/60">
+      <div>
+        <h3 class="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+          <i class="fa-solid fa-diagram-project text-violet-500"></i> Sơ Đồ Luồng Liên Kết Nghiệp Vụ Toàn Hệ Thống
+        </h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Nhấp trực tiếp vào từng chặng để đi theo mạch phân tích từ Hiện Trạng &rarr; Giải Pháp &rarr; Chuyển Đổi Khách Thật</p>
+      </div>
+      <span id="ov-live-db-pill" class="text-[11px] bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 font-semibold px-3 py-1 rounded-full shrink-0">
+        Kiểm tra đồng bộ SQLite...
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 text-xs">
+      <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')" class="p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/40 hover:border-red-300 transition flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400">Chặng 1 &bull; Audit</span>
+          <div class="font-bold text-gray-800 dark:text-gray-100 mt-2">Google Maps Reviews</div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Tìm ra điểm nghẽn chờ 20-40p gây tụt sao 1-2★.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-red-600 dark:text-red-400">Xem 128 review &rarr;</span>
+      </a>
+
+      <a href="index.html?page=facebook-page" onclick="return navigateFromLink(event, 'facebook-page')" class="p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/40 hover:border-sky-300 transition flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-400">Chặng 2 &bull; Hiện trạng</span>
+          <div class="font-bold text-gray-800 dark:text-gray-100 mt-2">Kênh Fanpage (10 bài)</div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Quán tự đăng rời rạc, không link UTM, 0-1 khách.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Mổ xẻ Fanpage &rarr;</span>
+      </a>
+
+      <a href="index.html?page=marketing-campaigns" onclick="return navigateFromLink(event, 'marketing-campaigns')" class="p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/40 hover:border-green-400 transition flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400">Chặng 3 &bull; Chiến dịch</span>
+          <div class="font-bold text-gray-800 dark:text-gray-100 mt-2">Marketing Ads (2 bài)</div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Video AIDA + Minigame gắn UTM kéo 312 bàn đặt.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-green-600 dark:text-green-400">Xem đối chiếu &rarr;</span>
+      </a>
+
+      <a href="index.html?page=content-calendar" onclick="return navigateFromLink(event, 'content-calendar')" class="p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/40 hover:border-yellow-400 transition flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-yellow-500/15 text-yellow-700 dark:text-yellow-400">Chặng 4 &bull; Lộ trình</span>
+          <div class="font-bold text-gray-800 dark:text-gray-100 mt-2">Kế Hoạch 4 Tuần AIDA</div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Điều hướng đặt bàn sớm, giải phóng giờ cao điểm.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-yellow-700 dark:text-yellow-400">Xem lịch 4 tuần &rarr;</span>
+      </a>
+
+      <a href="index.html?page=promo-landing&utm_source=fb_marketing_ads&voucher=GIANGSINH25" onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'fb_marketing_ads', voucher: 'GIANGSINH25' })" class="p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/60 bg-gray-50/70 dark:bg-gray-900/40 hover:border-violet-400 transition flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-400">Chặng 5 &bull; Chuyển đổi</span>
+          <div class="font-bold text-gray-800 dark:text-gray-100 mt-2">Landing Page &amp; Voucher</div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Bắt mã UTM, chọn Voucher Shopee &amp; Đặt bàn GDPR.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-violet-600 dark:text-violet-400">Săn mã &amp; đặt bàn &rarr;</span>
+      </a>
+
+      <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" class="p-4 rounded-xl bg-gray-900 dark:bg-violet-600 text-white hover:bg-gray-800 dark:hover:bg-violet-700 transition flex flex-col justify-between gap-3 shadow-xs">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/15 text-green-300 dark:text-white">Chặng 6 &bull; Kết quả</span>
+          <div class="font-bold mt-2">Bảng Đo Lường ROI</div>
+          <p class="text-[11px] text-gray-300 dark:text-violet-100 mt-1">Đối soát SQLite, <span data-kpi="funnel-arrived">248</span> bàn thật &amp; <span data-kpi="total-revenue-short">187.2M</span>.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-green-400 dark:text-white">Xem ROI <span data-kpi="roas-value">15.6x</span> &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Core Finding & Strategy Deliverables (12-Col Balanced Mosaic Grid) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-8 bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100 dark:border-gray-700/60">
+          <h3 class="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass-chart text-violet-500"></i> Báo Cáo Hiện Trạng &amp; Đánh Giá Kênh Online
+          </h3>
+          <span class="text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 font-medium px-2.5 py-1 rounded-full">Quy trình F&amp;B Marketing</span>
+        </div>
+
+        <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+          Qua quá trình thu thập và làm sạch dữ liệu từ <strong>Google Maps Business Profile</strong> và <strong>Facebook Fanpage</strong> của quán, nhóm phân tích rút ra 3 phát hiện chiến lược:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 bg-gray-50 dark:bg-gray-900/40 rounded-xl border border-gray-200/70 dark:border-gray-700/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="font-bold text-green-700 dark:text-green-400 text-xs uppercase mb-1.5">1. Điểm mạnh (Món ăn)</div>
+              <div class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">Món ăn đạt tỷ lệ hài lòng cao (68.8%). Khách khen ngợi các set lẩu thảo mộc, bò nướng sốt tiêu và đồ tươi. Đây là "lõi sản phẩm" để truyền thông.</div>
+            </div>
+            <a href="index.html?page=google-maps&topic=food" onclick="return navigateFromLink(event, 'google-maps', { topic: 'food' })" class="text-xs font-semibold text-green-700 dark:text-green-400 hover:underline">
+              Xem đánh giá Món ăn &rarr;
+            </a>
+          </div>
+
+          <div class="p-4 bg-gray-50 dark:bg-gray-900/40 rounded-xl border border-gray-200/70 dark:border-gray-700/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="font-bold text-yellow-700 dark:text-yellow-400 text-xs uppercase mb-1.5">2. Thách thức (Chờ đợi)</div>
+              <div class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">Thời gian chờ gây ra <strong>82% các đánh giá 1-2 sao</strong>. Khách bức xúc vì đến nơi phải chờ bàn 20-40 phút vào tối cuối tuần.</div>
+            </div>
+            <a href="index.html?page=promo-landing&utm_source=google_maps&voucher=TRUAVUIVE" onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'google_maps', voucher: 'TRUAVUIVE' })" class="text-xs font-semibold text-yellow-700 dark:text-yellow-400 hover:underline">
+              Giải pháp Đặt bàn trước &rarr;
+            </a>
+          </div>
+
+          <div class="p-4 bg-gray-50 dark:bg-gray-900/40 rounded-xl border border-gray-200/70 dark:border-gray-700/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="font-bold text-sky-700 dark:text-sky-400 text-xs uppercase mb-1.5">3. Nghịch lý Social Media</div>
+              <div class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">Quán tự đăng 10 bài/tuần chỉ ra 0-1 đơn. Marketing đăng 2 bài có chiến lược &amp; Ads đem lại <strong>312 lượt đặt bàn thực tế</strong>!</div>
+            </div>
+            <a href="index.html?page=marketing-campaigns" onclick="return navigateFromLink(event, 'marketing-campaigns')" class="text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline">
+              Xem đối chiếu 10 vs 2 bài &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="pt-4 mt-4 border-t border-gray-100 dark:border-gray-700/60 text-xs text-gray-400 dark:text-gray-500">
+        * Ghi chú: Dữ liệu đã được chuẩn hóa theo đề cương hệ thống marketing nhà hàng và kết nối đồng bộ qua API Node.js + SQLite.
+      </p>
+    </div>
+
+    <!-- Strategy Deliverables Card -->
+    <div class="lg:col-span-4 bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-1">4 Sản Phẩm Cuối Kỳ Theo Rubric</div>
+        <h4 class="font-bold text-lg text-gray-800 dark:text-gray-100 mb-4">Checklist Hoàn Thành Đề Tài</h4>
+
+        <ul class="space-y-2 text-xs">
+          <li>
+            <a href="index.html?page=google-maps" onclick="return navigateFromLink(event, 'google-maps')" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 hover:bg-violet-500/10 transition">
+              <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+              <span class="text-gray-600 dark:text-gray-300"><strong class="text-gray-800 dark:text-gray-100">Báo cáo hiện trạng:</strong> Google Maps rating, biểu đồ Món ăn - Phục vụ - Chờ đợi. <span class="text-violet-600 dark:text-violet-400 font-semibold">Mở &rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html?page=content-calendar" onclick="return navigateFromLink(event, 'content-calendar')" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 hover:bg-violet-500/10 transition">
+              <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+              <span class="text-gray-600 dark:text-gray-300"><strong class="text-gray-800 dark:text-gray-100">Kế hoạch nội dung 4 tuần:</strong> Phân bổ AIDA cho thực đơn Mùa Đông. <span class="text-violet-600 dark:text-violet-400 font-semibold">Mở &rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html?page=promo-landing&utm_source=fb_marketing_ads" onclick="return navigateFromLink(event, 'promo-landing', { utm_source: 'fb_marketing_ads' })" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 hover:bg-violet-500/10 transition">
+              <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+              <span class="text-gray-600 dark:text-gray-300"><strong class="text-gray-800 dark:text-gray-100">Trang khuyến mãi có UTM:</strong> Form đặt bàn &amp; Tuân thủ EU GDPR. <span class="text-violet-600 dark:text-violet-400 font-semibold">Mở &rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 hover:bg-violet-500/10 transition">
+              <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+              <span class="text-gray-600 dark:text-gray-300"><strong class="text-gray-800 dark:text-gray-100">Bảng đo lường ROI:</strong> Chứng minh khách thật &amp; doanh thu 187.2 triệu. <span class="text-violet-600 dark:text-violet-400 font-semibold">Mở &rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pt-4 border-t border-gray-100 dark:border-gray-700/60 mt-4">
+        <a href="index.html?page=roi-dashboard" onclick="return navigateFromLink(event, 'roi-dashboard')" class="block w-full bg-gray-900 hover:bg-gray-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white font-semibold py-2.5 rounded-lg text-xs transition text-center shadow-xs">
+          Xem Bảng Đo Lường Hiệu Quả &amp; Doanh Thu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

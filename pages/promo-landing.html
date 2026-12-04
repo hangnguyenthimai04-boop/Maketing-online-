@@ -1,0 +1,269 @@
+<!-- TRANG 6: TRANG KHUYẾN MÃI (LANDING PAGE, KHO VOUCHER & ĐẶT BÀN GDPR - Mosaic Tailwind Style) -->
+<section class="space-y-6">
+  <!-- Demo Testing Control Header -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="text-xs font-semibold text-gray-600 dark:text-gray-300 flex items-center gap-2 flex-wrap">
+      <span><i class="fa-solid fa-store text-violet-500 mr-1"></i> Giao Diện Khách Hàng Săn Voucher &amp; Đặt Bàn (Landing Page)</span>
+      <span id="active-utm-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-500/15 text-green-700 dark:text-green-400 font-mono text-[11px]">
+        UTM: fb_marketing_ads
+      </span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openVoucherAdminWithAuth()" class="text-xs font-semibold text-yellow-700 dark:text-yellow-300 bg-yellow-500/15 hover:bg-yellow-500/25 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-sliders"></i> Quản Trị Voucher (PIN)
+      </button>
+      <button onclick="toggleUtmBar()" id="btn-toggle-utm-bar" class="text-xs font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-flask text-violet-500"></i>
+        <span id="text-toggle-utm-bar">Bật Chế Độ Giám Khảo Demo (UTM)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- UTM Parameter Bar (Giả lập nguồn truy cập khi Demo) -->
+  <div id="utm-demo-panel" class="hidden bg-gray-900 text-white p-4 rounded-xl text-xs flex flex-wrap items-center justify-between gap-3 border border-gray-700 shadow-xs">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="bg-yellow-400 text-gray-900 px-2 py-0.5 rounded font-bold text-[10px] uppercase">
+        <i class="fa-solid fa-flask mr-1"></i> GIẢ LẬP KIỂM THỬ DEMO
+      </span>
+      <span class="text-gray-300">Nguồn truy cập đang ghi nhận:</span>
+      <span id="detected-utm-badge" class="font-mono text-green-400 font-semibold bg-gray-800 px-2.5 py-0.5 rounded border border-gray-700">
+        utm_source=fb_marketing_ads&amp;utm_campaign=winter_launch
+      </span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-gray-400">Đổi nguồn UTM:</span>
+      <button onclick="simulateUtm('fb_marketing_ads')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-200 font-medium border border-gray-700 transition">Facebook Ads</button>
+      <button onclick="simulateUtm('fb_marketing_organic')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-200 font-medium border border-gray-700 transition">Minigame / KOC</button>
+      <button onclick="simulateUtm('fb_restaurant_organic')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-200 font-medium border border-gray-700 transition">Quán Tự Đăng</button>
+      <button onclick="simulateUtm('google_maps')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-200 font-medium border border-gray-700 transition">Google Maps</button>
+      <button onclick="toggleUtmBar()" class="ml-1 text-gray-400 hover:text-white text-xs px-2 py-1 rounded hover:bg-gray-800 transition">
+        <i class="fa-solid fa-xmark"></i> Thu gọn
+      </button>
+    </div>
+  </div>
+
+  <!-- Landing Page Container -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700/60 shadow-xs overflow-hidden">
+    <!-- Hero Promo Header -->
+    <div class="bg-gradient-to-r from-gray-900 via-violet-950 to-gray-900 text-white p-6 sm:p-10">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <span class="inline-block bg-yellow-400 text-gray-900 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-sparkles mr-1"></i> ĐẠI TIỆC SIÊU SALE LỄ HỘI 2026 - 2027
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold mb-3 tracking-tight leading-tight">
+            SĂN VOUCHER GIẢM ĐẾN 50% <br><span class="text-violet-300">&amp; TẶNG MÓN TRÁNG MIỆNG SIGNATURE</span>
+          </h1>
+          <p class="text-gray-200 text-sm mb-5 leading-relaxed">
+            Trải nghiệm thực đơn lẩu nấm thảo mộc và bò nướng Wagyu thượng hạng trong không gian ấm cúng tại <strong>Hằng Huyền Bistro</strong>. Đặt trước để nhận mã ưu đãi độc quyền, ưu tiên giữ bàn không phải chờ đợi!
+          </p>
+          <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-4 py-2 rounded-lg border border-white/15 text-xs text-yellow-300 font-medium">
+            <i class="fa-solid fa-clock"></i> Khung giờ vàng săn mã: Áp dụng cho bàn đặt trước qua website
+          </div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="rounded-xl overflow-hidden border border-white/20 shadow-md aspect-[4/3]">
+            <img src="images/lau-nam-wagyu.jpg" alt="Set Lẩu Nấm & Bò Wagyu" class="w-full h-full object-cover">
+          </div>
+          <div class="rounded-xl overflow-hidden border border-white/20 shadow-md aspect-[4/3]">
+            <img src="images/khong-gian-bistro.jpg" alt="Không gian nhà hàng" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flash Sale Countdown Bar -->
+    <div class="bg-gradient-to-r from-violet-600 via-violet-700 to-indigo-700 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center text-lg animate-flash-pulse">
+          <i class="fa-solid fa-bolt text-yellow-300"></i>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-violet-200 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-yellow-300 animate-ping"></span>
+            FLASH SALE SIÊU TIỆC 11/11 - 12/12 &bull; GIÁNG SINH &bull; TẾT NGUYÊN ĐÁN
+          </div>
+          <div class="font-bold text-sm sm:text-base leading-tight">
+            KHO VOUCHER ƯU ĐÃI ĐỘC QUYỀN &bull; LƯU MÃ GIẢM NGAY KHI ĐẶT BÀN
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-violet-100 hidden sm:inline">KẾT THÚC TRONG:</span>
+        <div class="flex items-center gap-1 font-mono font-bold text-sm">
+          <div class="bg-gray-950 text-yellow-300 px-2.5 py-1 rounded-lg border border-white/15" id="countdown-hours">08</div>
+          <span class="text-violet-200 font-bold">:</span>
+          <div class="bg-gray-950 text-yellow-300 px-2.5 py-1 rounded-lg border border-white/15" id="countdown-mins">45</div>
+          <span class="text-violet-200 font-bold">:</span>
+          <div class="bg-gray-950 text-yellow-300 px-2.5 py-1 rounded-lg border border-white/15" id="countdown-secs">30</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOPEE-STYLE FESTIVAL VOUCHER CENTER -->
+    <div class="p-5 sm:p-8 bg-gray-50/70 dark:bg-gray-900/30 border-b border-gray-200 dark:border-gray-700/60" id="voucher-center-section">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400 bg-orange-500/15 px-3 py-1 rounded-full mb-1.5">
+            <i class="fa-solid fa-ticket"></i> Shopee-Style Mega Voucher Center
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">
+            Kho Voucher Lễ Hội &amp; Siêu Sale Ngày Đôi
+          </h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            Bấm <strong>"Lưu Mã &amp; Dùng Ngay"</strong> để tự động nạp mã vào đơn đặt bàn phía dưới (Đồng bộ trực tiếp với SQLite)
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-1 bg-white dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700/60 text-xs font-semibold shrink-0">
+          <button onclick="filterVouchers('all')" id="vbtn-all" class="vch-filter-btn px-3 py-1.5 rounded-lg transition bg-violet-600 text-white shadow-xs">
+            Tất Cả
+          </button>
+          <button onclick="filterVouchers('sale_days')" id="vbtn-sale_days" class="vch-filter-btn px-2.5 py-1.5 rounded-lg transition text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/40">
+            ⚡ 11/11 &amp; 12/12
+          </button>
+          <button onclick="filterVouchers('christmas')" id="vbtn-christmas" class="vch-filter-btn px-2.5 py-1.5 rounded-lg transition text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/40">
+            🎄 Noel
+          </button>
+          <button onclick="filterVouchers('tet')" id="vbtn-tet" class="vch-filter-btn px-2.5 py-1.5 rounded-lg transition text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/40">
+            🧧 Tết
+          </button>
+          <button onclick="filterVouchers('daily')" id="vbtn-daily" class="vch-filter-btn px-2.5 py-1.5 rounded-lg transition text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/40">
+            🍱 Trưa
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid of Shopee-style Voucher Cards -->
+      <div id="festival-vouchers-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- Booking & Voucher Form with GDPR Notice -->
+    <div class="p-5 sm:p-10 max-w-3xl mx-auto" id="booking-form-section">
+      <div class="bg-gray-50 dark:bg-gray-900/40 border border-gray-200/80 dark:border-gray-700/60 rounded-xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">Điền Thông Tin Để Giữ Bàn &amp; Áp Dụng Voucher</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Đặt chỗ sẽ được ghi nhận vào Database SQLite kèm mã UTM và tự động cộng vào Bảng KPI ROI</p>
+        </div>
+
+        <!-- Selected Voucher Preview Box -->
+        <div id="selected-voucher-box" class="mb-5 p-3.5 bg-green-500/10 border border-green-500/30 rounded-xl flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-green-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+              <i class="fa-solid fa-tag"></i>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase font-bold text-green-700 dark:text-green-400">Mã voucher đang áp dụng</div>
+              <div class="font-bold text-gray-800 dark:text-gray-100 text-sm flex flex-wrap items-center gap-2">
+                <span id="display-applied-code" class="bg-green-600 text-white px-2 py-0.5 rounded font-mono text-xs">GIANGSINH25</span>
+                <span id="display-applied-desc" class="text-xs text-gray-700 dark:text-gray-300 font-semibold">Giáng Sinh Ấm Áp - Giảm 25% + Tặng Rượu Vang Đỏ</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('voucher-center-section').scrollIntoView({ behavior: 'smooth' })" class="text-xs text-violet-600 dark:text-violet-400 font-semibold hover:underline shrink-0">
+            Đổi voucher khác
+          </button>
+        </div>
+
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Họ và tên của bạn *</label>
+              <input type="text" id="cust-name" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Số điện thoại nhận mã *</label>
+              <input type="tel" id="cust-phone" required placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Số lượng khách *</label>
+              <select id="cust-guests" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+                <option value="2">2 người (Cặp đôi)</option>
+                <option value="4" selected>4 người (Nhóm nhỏ)</option>
+                <option value="6">6 người</option>
+                <option value="8">8 người (Tiệc gia đình)</option>
+                <option value="12">Trên 10 người (Phòng riêng VIP)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Ngày dùng bữa *</label>
+              <input type="date" id="cust-date" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Khung giờ đến *</label>
+              <select id="cust-time" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm focus:border-violet-500 focus:outline-none bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+                <option value="11:30">11:30 (Trưa)</option>
+                <option value="12:30">12:30 (Trưa)</option>
+                <option value="18:00">18:00 (Tối sớm - Tránh đông)</option>
+                <option value="19:00" selected>19:00 (Giờ cao điểm)</option>
+                <option value="20:00">20:00 (Tối muộn)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Voucher Code Input Field -->
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase mb-1">Mã Voucher Giảm Giá *</label>
+            <div class="flex gap-2">
+              <input type="text" id="cust-voucher" required value="GIANGSINH25" class="w-full px-3.5 py-2.5 rounded-lg border border-green-500/40 text-sm font-mono font-bold text-green-700 dark:text-green-400 focus:border-violet-500 focus:outline-none bg-green-500/5 uppercase">
+              <button type="button" onclick="applyCustomVoucher()" class="px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-gray-700 hover:bg-gray-800 text-white text-xs font-semibold shrink-0 transition">
+                Kiểm Tra Mã
+              </button>
+            </div>
+            <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+              Nguồn theo dõi gắn kèm đơn: <strong id="form-utm-display" class="font-mono text-violet-600 dark:text-violet-400">fb_marketing_ads</strong>
+            </div>
+          </div>
+
+          <!-- GDPR Compliance Checkbox -->
+          <div class="p-3.5 bg-green-500/10 border border-green-500/20 rounded-xl">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" id="cust-consent" required checked class="mt-1 h-4 w-4 rounded text-violet-600 focus:ring-violet-500 border-gray-300">
+              <span class="text-xs text-gray-700 dark:text-gray-300 leading-snug">
+                Tôi đồng ý để <strong>Hằng Huyền Bistro</strong> xử lý thông tin cá nhân (Họ tên, SĐT) cho mục đích giữ bàn và gửi mã giảm giá theo đúng <a href="javascript:void(0)" onclick="openPrivacyModal()" class="text-violet-600 dark:text-violet-400 font-semibold underline">Chính Sách Bảo Mật (GDPR EU Compliance)</a>. Quý khách có quyền yêu cầu tra cứu hoặc xóa thông tin bất kỳ lúc nào.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" id="btn-submit-booking" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-bold py-3 px-6 rounded-lg shadow-xs text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-gift"></i> Xác Nhận Áp Dụng Voucher &amp; Đặt Bàn Ngay
+          </button>
+        </form>
+
+        <!-- Post-Booking Conversion Result -->
+        <div id="booking-success-msg" class="hidden mt-5 p-5 bg-green-500/15 border border-green-500/40 rounded-xl text-gray-800 dark:text-gray-100 text-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm flex items-center gap-1.5 text-green-700 dark:text-green-400">
+              <i class="fa-solid fa-circle-check text-base"></i> Đặt bàn thành công!
+            </div>
+            <span id="generated-booking-id" class="font-mono font-bold bg-gray-900 text-green-400 px-2.5 py-1 rounded-md text-xs">BK-0000</span>
+          </div>
+
+          <p class="leading-relaxed">
+            Mã voucher áp dụng: <strong class="text-sm text-green-700 dark:text-green-400 bg-white dark:bg-gray-800 px-2 py-0.5 rounded border border-green-500/30 font-mono" id="generated-voucher-code">GIANGSINH25</strong>
+            &bull; Nguồn UTM ghi nhận: <strong class="font-mono bg-white dark:bg-gray-800 px-2 py-0.5 rounded border border-green-500/30" id="generated-utm-source">fb_marketing_ads</strong>.
+          </p>
+
+          <div class="pt-2 border-t border-green-500/20 flex flex-wrap items-center gap-2.5">
+            <a id="link-goto-roi-highlight"
+               href="index.html?page=roi-dashboard"
+               onclick="return navigateFromLink(event, 'roi-dashboard', { highlight: window.__lastCreatedBookingId || '' })"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 dark:bg-violet-600 hover:bg-gray-800 dark:hover:bg-violet-700 text-white font-semibold text-xs shadow-xs transition">
+              <i class="fa-solid fa-arrow-trend-up text-green-400 dark:text-white"></i>
+              <span>Bước Cuối: Xem Đơn Này Trong Bảng Đo Lường ROI</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button type="button" onclick="resetBookingSuccess()" class="px-3.5 py-2 rounded-lg bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold border border-gray-200 dark:border-gray-700 transition">
+              Đặt Thêm Bàn Khác
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
